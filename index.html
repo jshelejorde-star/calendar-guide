@@ -12,12 +12,22 @@
 --front:#fdfcfa;--back:#efe9df;--blank:#f6f4f0;
 --shadow:0 1px 2px rgba(60,45,30,.06),0 8px 24px -12px rgba(60,45,30,.18);
 }
-@media (prefers-color-scheme:dark){:root{
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
 --paper:#141311;--ink:#efece6;--ink2:#9c948a;--line:#2e2b26;--card:#1d1b19;
 --accent:#e08b53;--accent-soft:#2a1d14;--gold:#d9ab45;
---front:#262320;--back:#1a1816;--blank:#201e1b;
+--front:#2e2a25;--back:#211e1b;--blank:#201e1b;
 --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px -12px rgba(0,0,0,.6);
 }}
+:root[data-theme="dark"]{
+--paper:#141311;--ink:#efece6;--ink2:#9c948a;--line:#2e2b26;--card:#1d1b19;
+--accent:#e08b53;--accent-soft:#2a1d14;--gold:#d9ab45;
+--front:#2e2a25;--back:#211e1b;--blank:#201e1b;
+--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px -12px rgba(0,0,0,.6);
+}
+.tbtn{position:fixed;top:14px;right:14px;z-index:50;width:38px;height:38px;border-radius:50%;
+border:1px solid var(--line);background:var(--card);color:var(--ink2);cursor:pointer;
+font-size:15px;line-height:1;box-shadow:var(--shadow);transition:.15s}
+.tbtn:hover{color:var(--accent);border-color:var(--accent)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);
@@ -33,6 +43,24 @@ a{color:var(--accent)}
 </style>
 </head>
 <body>
+
+<button id="theme" class="tbtn" type="button" aria-label="Switch between light and dark">☾</button>
+<script>
+(function(){
+  var r=document.documentElement,b=document.getElementById("theme");
+  function sysDark(){return window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches}
+  function cur(){return r.getAttribute("data-theme")||(sysDark()?"dark":"light")}
+  function paint(){b.textContent=cur()==="dark"?"☀":"☾"}
+  try{var s=localStorage.getItem("cal-theme");if(s)r.setAttribute("data-theme",s)}catch(e){}
+  paint();
+  b.addEventListener("click",function(){
+    var n=cur()==="dark"?"light":"dark";
+    r.setAttribute("data-theme",n);
+    try{localStorage.setItem("cal-theme",n)}catch(e){}
+    paint();
+  });
+})();
+</script>
 
 <style>
 .hero{padding:72px 0 44px;border-bottom:1px solid var(--line)}
