@@ -3,272 +3,275 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wall Calendars: Pages vs Sheets</title>
-<meta name="claude:search" content="An interactive reference explaining how wall calendar PDF pages map onto physical sheets, why calendars print double-sided, and how the wire hanger and Wire-O binding variants differ. Includes an animated imposition visualiser with flippable sheets, a product UID decoder, and copyable reply snippets. Looks like a modern illustrated explainer or internal training page.">
+<title>Wall calendar pages and sheets</title>
+<meta name="claude:search" content="An interactive prepress reference explaining how wall calendar PDF pages map onto physical sheets, why the calendars print double-sided, and how the wire hanger and Wire-O binding variants differ. Carries an imposition visualiser with flippable sheets, a product UID decoder, a PDF checker that measures page count, trim size and image resolution, and copyable reply wording. Looks like a technical drawing sheet with trim marks and measurement rules.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+/* layout: a technical drawing sheet — trim marks, measurement rules, tabular figures */
 :root{
---paper:#fbf9f5;--ink:#191714;--ink2:#6a6259;--line:#e5ded2;--card:#fff;
---accent:#b4541f;--accent-soft:#fbeee6;--gold:#c9961f;
---front:#fdfcfa;--back:#efe9df;--blank:#f6f4f0;
---shadow:0 1px 2px rgba(60,45,30,.06),0 8px 24px -12px rgba(60,45,30,.18);
+--paper:#eef1f4; --card:#fff; --ink:#131820; --ink2:#5f6a78; --line:#dce2e9;
+--accent:#0b5fc4; --accent-soft:#e6eefb; --ok:#1a7347; --ok-soft:#e5f3ec;
+--warn:#b4175c; --warn-soft:#fbe9f1;
+--stock:#fcfcfd; --stock-back:#e9edf1;
+--display:"Archivo",system-ui,sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif;
+--mono:"IBM Plex Mono",ui-monospace,monospace;
+--shadow:0 1px 1px rgba(16,30,54,.05),0 10px 26px -14px rgba(16,30,54,.26);
+color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
---paper:#141311;--ink:#efece6;--ink2:#9c948a;--line:#2e2b26;--card:#1d1b19;
---accent:#e08b53;--accent-soft:#2a1d14;--gold:#d9ab45;
---front:#2e2a25;--back:#211e1b;--blank:#201e1b;
---shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px -12px rgba(0,0,0,.6);
+--paper:#0e1116; --card:#161b22; --ink:#e6ebf2; --ink2:#8a94a3; --line:#242b35;
+--accent:#5a9dff; --accent-soft:#122134; --ok:#45b580; --ok-soft:#10261d;
+--warn:#ff78aa; --warn-soft:#2a1620;
+--stock:#232a33; --stock-back:#1a2027;
+--shadow:0 1px 1px rgba(0,0,0,.4),0 10px 26px -14px rgba(0,0,0,.8);
+color-scheme:dark;
 }}
 :root[data-theme="dark"]{
---paper:#141311;--ink:#efece6;--ink2:#9c948a;--line:#2e2b26;--card:#1d1b19;
---accent:#e08b53;--accent-soft:#2a1d14;--gold:#d9ab45;
---front:#2e2a25;--back:#211e1b;--blank:#201e1b;
---shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px -12px rgba(0,0,0,.6);
+--paper:#0e1116; --card:#161b22; --ink:#e6ebf2; --ink2:#8a94a3; --line:#242b35;
+--accent:#5a9dff; --accent-soft:#122134; --ok:#45b580; --ok-soft:#10261d;
+--warn:#ff78aa; --warn-soft:#2a1620;
+--stock:#232a33; --stock-back:#1a2027;
+--shadow:0 1px 1px rgba(0,0,0,.4),0 10px 26px -14px rgba(0,0,0,.8);
+color-scheme:dark;
 }
-.tbtn{position:fixed;top:14px;right:14px;z-index:50;width:38px;height:38px;border-radius:50%;
-border:1px solid var(--line);background:var(--card);color:var(--ink2);cursor:pointer;
-font-size:15px;line-height:1;box-shadow:var(--shadow);transition:.15s}
-.tbtn:hover{color:var(--accent);border-color:var(--accent)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);
-font:16px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
--webkit-font-smoothing:antialiased}
-.wrap{max-width:900px;margin:0 auto;padding:0 22px}
-h1,h2,h3{letter-spacing:-.02em;margin:0}
-p{margin:0 0 14px}
-code{font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--accent-soft);color:var(--accent);padding:2px 6px;border-radius:5px;word-break:break-word}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--body);
+font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;margin:0;text-wrap:balance}
+p{margin:0 0 14px;max-width:68ch}
 a{color:var(--accent)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}
-.pg{opacity:1!important;transform:none!important}.sheet-inner{opacity:1!important}}
+code,.mono{font-family:var(--mono);font-size:.86em}
+code{background:var(--accent-soft);color:var(--accent);padding:2px 6px;border-radius:4px;word-break:break-word}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.wrap{max-width:940px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* trim marks */
+.marks{position:relative}
+.marks::before,.marks::after{content:"";position:absolute;width:13px;height:13px;pointer-events:none;opacity:.5}
+.marks::before{top:-1px;left:-1px;border-top:1px solid var(--accent);border-left:1px solid var(--accent)}
+.marks::after{bottom:-1px;right:-1px;border-bottom:1px solid var(--accent);border-right:1px solid var(--accent)}
+.tbtn{position:fixed;top:14px;right:14px;z-index:60;width:36px;height:36px;border-radius:8px;
+border:1px solid var(--line);background:var(--card);color:var(--ink2);cursor:pointer;
+font-size:14px;line-height:1;box-shadow:var(--shadow)}
+.tbtn:hover{color:var(--accent);border-color:var(--accent)}
 </style>
 </head>
 <body>
 
 <button id="theme" class="tbtn" type="button" aria-label="Switch between light and dark">☾</button>
 <script>
-(function(){
-  var r=document.documentElement,b=document.getElementById("theme");
-  function sysDark(){return window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches}
-  function cur(){return r.getAttribute("data-theme")||(sysDark()?"dark":"light")}
-  function paint(){b.textContent=cur()==="dark"?"☀":"☾"}
-  try{var s=localStorage.getItem("cal-theme");if(s)r.setAttribute("data-theme",s)}catch(e){}
-  paint();
-  b.addEventListener("click",function(){
-    var n=cur()==="dark"?"light":"dark";
-    r.setAttribute("data-theme",n);
-    try{localStorage.setItem("cal-theme",n)}catch(e){}
-    paint();
-  });
-})();
+(function(){var r=document.documentElement,b=document.getElementById("theme");
+function sys(){return window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches}
+function cur(){return r.getAttribute("data-theme")||(sys()?"dark":"light")}
+function paint(){b.textContent=cur()==="dark"?"☀":"☾"}
+try{var s=localStorage.getItem("cal-theme");if(s)r.setAttribute("data-theme",s)}catch(e){}
+paint();
+b.addEventListener("click",function(){var n=cur()==="dark"?"light":"dark";
+r.setAttribute("data-theme",n);try{localStorage.setItem("cal-theme",n)}catch(e){}paint()});})();
 </script>
 
 <style>
-.hero{padding:72px 0 44px;border-bottom:1px solid var(--line)}
-.eyebrow{font:12px/1 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
-.hero h1{font-size:clamp(32px,6vw,52px);line-height:1.05;margin-bottom:18px}
-.hero .lede{font-size:clamp(17px,2.4vw,20px);color:var(--ink2);max-width:60ch;line-height:1.55}
-.rule{margin-top:36px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);
-border-radius:0 14px 14px 0;padding:22px 26px;box-shadow:var(--shadow);display:flex;gap:24px;align-items:center;flex-wrap:wrap}
-.rule-text{flex:1 1 300px;min-width:0}
-.rule-text strong{display:block;font-size:19px;margin-bottom:6px}
-.rule-text span{color:var(--ink2);font-size:15.5px}
-.fold{flex:0 0 auto;display:flex;align-items:center;gap:10px}
-.fold-sheet{width:46px;height:60px;border-radius:3px;border:1px solid var(--line);background:var(--front);
-position:relative;box-shadow:var(--shadow);display:grid;place-items:center;font:11px/1 ui-monospace,monospace;color:var(--ink2)}
-.fold-sheet.b{background:var(--back)}
-.fold-eq{color:var(--ink2);font-size:20px}
-.fold-stack{position:relative;width:46px;height:60px}
-.fold-stack div{position:absolute;inset:0;border-radius:3px;border:1px solid var(--line);background:var(--front);box-shadow:var(--shadow)}
-.fold-stack div:nth-child(1){transform:translate(-3px,-3px)}
-.fold-stack div:nth-child(2){transform:translate(0,0)}
-.fold-stack div:nth-child(3){transform:translate(3px,3px);display:grid;place-items:center;font:11px/1 ui-monospace,monospace;color:var(--ink2)}
-@keyframes breathe{0%,100%{transform:translate(3px,3px) rotate(0)}50%{transform:translate(4px,4px) rotate(1.2deg)}}
-.fold-stack div:nth-child(3){animation:breathe 4s ease-in-out infinite}
-.quick{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;box-shadow:var(--shadow)}
-.qh{font-size:15px;font-weight:650;margin-bottom:12px}
-.qsteps{counter-reset:q;list-style:none;margin:0 0 16px;padding:0;display:grid;gap:10px}
-.qsteps li{counter-increment:q;position:relative;padding-left:34px;font-size:14.5px;line-height:1.55;color:var(--ink2)}
-.qsteps li b{color:var(--ink);font-weight:600}
-.qsteps li::before{content:counter(q);position:absolute;left:0;top:0;width:23px;height:23px;border-radius:50%;
-background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font:12px/1 ui-monospace,monospace;font-weight:700}
-.qbtns{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:12px}
-.qb{font:inherit;font-size:13.5px;font-weight:550;padding:10px 15px;border-radius:9px;cursor:pointer;
-border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);transition:.15s}
-.qb:hover{background:var(--accent);color:var(--paper)}
-.qf{font-size:13px;color:var(--ink2)}
+.hero{padding:62px 0 34px}
+.eyebrow{font:500 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+.hero h1{font-size:clamp(34px,5.6vw,54px);line-height:1.02;font-weight:700;margin-bottom:16px}
+.lede{font-size:clamp(16.5px,2vw,19px);color:var(--ink2);line-height:1.5;max-width:58ch}
+.rule{margin-top:34px;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;
+background:var(--card);border:1px solid var(--line);border-radius:3px;padding:24px 26px;box-shadow:var(--shadow)}
+@media(max-width:620px){.rule{grid-template-columns:1fr;gap:20px}}
+.rule h2{font-size:21px;margin-bottom:8px}
+.rule p{margin:0;font-size:15.5px;color:var(--ink2)}
+.ratio{display:flex;align-items:center;gap:12px}
+.leaf{width:40px;height:52px;border:1px solid var(--line);background:var(--stock);border-radius:1px;
+display:grid;place-items:center;font:500 10px/1 var(--mono);color:var(--ink2);box-shadow:var(--shadow)}
+.leaf.b{background:var(--stock-back)}
+.ratio .arr{color:var(--ink2);font:400 15px/1 var(--mono)}
+.pile{position:relative;width:40px;height:52px}
+.pile i{position:absolute;inset:0;border:1px solid var(--line);background:var(--stock);border-radius:1px;box-shadow:var(--shadow)}
+.pile i:nth-child(1){transform:translate(-3px,-3px)}
+.pile i:nth-child(3){transform:translate(3px,3px);display:grid;place-items:center;
+font:500 10px/1 var(--mono);color:var(--ink2);font-style:normal}
+.quick{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:3px;padding:22px 26px;box-shadow:var(--shadow)}
+.quick h3{font-size:15px;margin-bottom:14px}
+.qs{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:11px;counter-reset:q}
+.qs li{counter-increment:q;position-relative;position:relative;padding-left:36px;font-size:14.5px;line-height:1.55;color:var(--ink2);max-width:72ch}
+.qs li b{color:var(--ink);font-weight:600}
+.qs li::before{content:counter(q,decimal-leading-zero);position:absolute;left:0;top:1px;
+font:500 11px/1.4 var(--mono);color:var(--accent);border:1px solid var(--accent);padding:3px 5px;border-radius:3px}
+.qb{display:flex;gap:9px;flex-wrap:wrap}
+.qb button{font:600 13.5px/1 var(--body);padding:11px 15px;border-radius:3px;cursor:pointer;
+border:1px solid var(--accent);background:var(--accent);color:var(--card);transition:opacity .15s}
+.qb button.alt{background:none;color:var(--accent)}
+.qb button:hover{opacity:.82}
 </style>
 
 <div class="wrap">
 <header class="hero">
-<div class="eyebrow">Support reference</div>
-<h1>Wall calendars:<br>pages vs sheets</h1>
-<p class="lede">Almost every calendar complaint comes down to one misunderstanding. Here is what is actually happening inside the product, and what to tell the customer.</p>
+<div class="eyebrow">Prepress reference · support</div>
+<h1>Wall calendar pages and sheets</h1>
+<p class="lede">Nearly every calendar complaint comes from one mismatch between what the specification counts and what the customer holds. Here is the product underneath, and what to tell them.</p>
 
-<div class="rule">
-<div class="rule-text">
-<strong>A "page" is one side of a sheet.</strong>
-<span>Calendars print double-sided, so the page count in any spec is roughly double the number of sheets the customer will hold.</span>
+<div class="rule marks">
+<div>
+<h2>A page is one side of a sheet</h2>
+<p>Wall calendars print 4-4, both sides. The page count in any specification is about double the number of sheets the customer ends up holding.</p>
 </div>
-<div class="fold">
-<div class="fold-sheet">1</div>
-<div class="fold-sheet b">2</div>
-<span class="fold-eq">→</span>
-<div class="fold-stack"><div></div><div></div><div>1</div></div>
+<div class="ratio" aria-hidden="true">
+<div class="leaf">p1</div><div class="leaf b">p2</div>
+<span class="arr">→</span>
+<div class="pile"><i></i><i></i><i>1</i></div>
 </div>
 </div>
 
 <div class="quick">
-<div class="qh">In a hurry? Two tools answer most tickets.</div>
-<ol class="qsteps">
-<li><b>Paste the product UID</b> from the order into the decoder. It tells you the binding, how many pages the file must have, how many sheets the customer ends up with, and what to say.</li>
-<li><b>Drop their PDF</b> into the file checker. It reads the page count and trim size and tells you whether they match the product — and flags the mismatch that causes rejected uploads.</li>
+<h3>In a hurry? Two tools answer most tickets.</h3>
+<ol class="qs">
+<li><b>Paste the product UID</b> from the order into the decoder. It returns the binding, the page count the file must have, the sheets the customer receives, and what to say.</li>
+<li><b>Drop their PDF</b> into the file checker. It measures page count, trim size and image resolution, and flags the mismatch behind rejected uploads.</li>
 </ol>
-<div class="qbtns">
-<button class="qb" data-to="decoder">Open the UID decoder →</button>
-<button class="qb" data-to="filecheck">Open the file checker →</button>
+<div class="qb">
+<button data-to="decoder">Decode a UID</button>
+<button class="alt" data-to="filecheck">Check a file</button>
 </div>
-<div class="qf">The rest of the page explains why, and has wording you can copy.</div>
 </div>
 </header>
 </div>
 
 <script>
-document.querySelectorAll(".qb").forEach(function(b){
-  b.addEventListener("click",function(){
-    var t=document.getElementById(b.dataset.to);
-    if(t)t.scrollIntoView({behavior:"smooth",block:"start"});
-  });
+document.querySelectorAll(".qb button").forEach(function(b){
+  b.addEventListener("click",function(){var t=document.getElementById(b.dataset.to);
+    if(t)t.scrollIntoView({behavior:"smooth",block:"start"})});
 });
 </script>
 
 <style>
-section{padding:56px 0;border-bottom:1px solid var(--line)}
-.shead{font:12px/1 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
-section h2{font-size:clamp(23px,3.4vw,30px);line-height:1.2;margin-bottom:14px}
-.intro{color:var(--ink2);max-width:66ch;font-size:16.5px}
-</style>
-
-<style>
-.vizbar{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 8px}
-.vbtn{font:inherit;font-size:14px;padding:11px 16px;border-radius:10px;border:1px solid var(--line);
-background:var(--card);color:var(--ink2);cursor:pointer;transition:all .18s;text-align:left;line-height:1.3}
-.vbtn b{display:block;color:var(--ink);font-size:14.5px}
-.vbtn small{font:11.5px/1.4 ui-monospace,monospace}
-.vbtn[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
-.vbtn[aria-pressed="true"] b{color:var(--accent)}
-.stage{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow);margin-top:14px}
-.lbl{font:11px/1 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);margin-bottom:12px}
-.pdfstrip{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:26px}
-.pg{width:30px;height:40px;border-radius:3px;border:1px solid var(--line);background:var(--blank);
-display:grid;place-items:center;font:10px/1 ui-monospace,monospace;color:var(--ink2);
-opacity:0;transform:translateY(-8px);animation:drop .32s ease forwards}
-@keyframes drop{to{opacity:1;transform:translateY(0)}}
-.pg.lit{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:700}
-.sheets{display:flex;flex-wrap:wrap;gap:14px;perspective:1100px}
-.sheet{width:84px;cursor:pointer;background:none;border:0;padding:0;font:inherit}
-.sheet-inner{position:relative;width:84px;height:104px;transform-style:preserve-3d;
-transition:transform .62s cubic-bezier(.4,.1,.2,1);opacity:0;animation:drop .4s ease forwards}
-.sheet.flip .sheet-inner{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--line);border-radius:5px;
-box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px;text-align:center}
-.face.f{background:var(--front)}
-.face.b{background:var(--back);transform:rotateY(180deg)}
-.face .no{font:9.5px/1 ui-monospace,monospace;color:var(--ink2)}
-.face .nm{font-size:11.5px;font-weight:600;line-height:1.2}
-.face .nm.dim{color:var(--ink2);font-weight:400;font-style:italic}
-.wire{height:7px;width:70px;margin:0 auto 2px;background:repeating-linear-gradient(90deg,var(--ink2) 0 1.5px,transparent 1.5px 5px);opacity:.45;border-radius:2px}
-.sheet-cap{font:10px/1.3 ui-monospace,monospace;color:var(--ink2);text-align:center;margin-top:7px}
-.hint{color:var(--ink2);font-size:13.5px;margin-top:20px;display:flex;align-items:center;gap:7px}
-.readout{margin-top:20px;padding-top:18px;border-top:1px dashed var(--line);display:flex;gap:28px;flex-wrap:wrap}
-.stat .k{font:10.5px/1 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);margin-bottom:5px}
-.stat .v{font-size:21px;font-weight:650;letter-spacing:-.02em}
-.note{margin-top:18px;background:var(--accent-soft);border-radius:10px;padding:14px 16px;font-size:14.5px;color:var(--ink);line-height:1.55}
+section{padding:52px 0;border-top:1px solid var(--line)}
+.shead{font:500 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:13px}
+section h2{font-size:clamp(23px,3.2vw,31px);line-height:1.15;margin-bottom:13px}
+.intro{color:var(--ink2);font-size:16px;max-width:64ch}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:24px;box-shadow:var(--shadow);margin-top:22px}
+.plabel{font:500 10.5px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--ink2);margin-bottom:13px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:3px;overflow:hidden;margin-top:22px}
+.seg button{font:inherit;font-size:13.5px;padding:11px 17px;border:0;background:var(--card);color:var(--ink2);cursor:pointer;
+border-right:1px solid var(--line);text-align:left;line-height:1.35}
+.seg button:last-child{border-right:0}
+.seg button b{display:block;color:var(--ink);font-weight:600;font-size:14px}
+.seg button span{font:400 11px/1.4 var(--mono)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:rgba(255,255,255,.82)}
+.seg button[aria-pressed="true"] b{color:#fff}
+.strip{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:24px}
+.pg{width:26px;height:34px;border:1px solid var(--line);background:var(--stock);border-radius:1px;
+display:grid;place-items:center;font:400 9.5px/1 var(--mono);color:var(--ink2);transition:.15s}
+.pg.lit{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:500}
+.sheets{display:flex;flex-wrap:wrap;gap:13px;perspective:1300px}
+.sh{width:82px;background:none;border:0;padding:0;font:inherit;cursor:pointer}
+.sh-in{position:relative;width:82px;height:102px;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.4,.05,.2,1)}
+.sh.f .sh-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--line);border-radius:1px;
+box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden}
+.face.fr{background:var(--stock)}
+.face.bk{background:var(--stock-back);transform:rotateY(180deg)}
+.wire{height:9px;flex:0 0 auto;display:block;opacity:.5}
+.fbody{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:5px}
+.fnum{font:400 8.5px/1 var(--mono);color:var(--ink2)}
+.fname{font-size:11px;font-weight:600;line-height:1.15;text-align:center}
+.fname.q{color:var(--ink2);font-weight:400}
+.minigrid{display:grid;grid-template-columns:repeat(7,1fr);gap:1.5px;width:54px}
+.minigrid i{height:4px;background:var(--ink2);opacity:.33;border-radius:.5px}
+.photo{width:54px;height:30px;border-radius:1px;
+background:linear-gradient(130deg,var(--accent) 0%,var(--warn) 100%);opacity:.5}
+.shcap{font:400 9.5px/1.3 var(--mono);color:var(--ink2);text-align:center;margin-top:7px}
+.hint{color:var(--ink2);font-size:13px;margin-top:20px;font-family:var(--mono)}
+.stats{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);display:flex;gap:30px;flex-wrap:wrap}
+.stat .k{font:500 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);margin-bottom:6px}
+.stat .v{font-size:20px;font-weight:600;font-family:var(--display)}
+.note{margin-top:18px;background:var(--accent-soft);border-radius:3px;padding:14px 16px;font-size:14.5px;line-height:1.55;max-width:none}
 </style>
 
 <div class="wrap">
 <section>
-<div class="shead">The visual</div>
+<div class="shead">Imposition</div>
 <h2>How a PDF becomes a calendar</h2>
-<p class="intro">Pick a variant, then click any sheet to turn it over. What sits on the back of each sheet is the whole source of confusion.</p>
+<p class="intro">Choose a variant, then turn any sheet over. What sits on the back of each sheet is the whole misunderstanding.</p>
 
-<div class="vizbar" role="group" aria-label="Choose a variant">
-<button class="vbtn" id="v-hook" aria-pressed="true"><b>Wire hanger</b><small>14 pages</small></button>
-<button class="vbtn" id="v-wireo" aria-pressed="false"><b>Wire-O</b><small>26 pages</small></button>
+<div class="seg" role="group" aria-label="Variant">
+<button id="v-hook" aria-pressed="true"><b>Wire hanger</b><span>14 pages</span></button>
+<button id="v-wireo" aria-pressed="false"><b>Wire-O</b><span>26 pages</span></button>
 </div>
 
-<div class="stage">
-<div class="lbl">The PDF you upload</div>
-<div class="pdfstrip" id="strip"></div>
-<div class="lbl">What gets printed</div>
+<div class="panel marks">
+<div class="plabel">The PDF that is uploaded</div>
+<div class="strip" id="strip"></div>
+<div class="plabel">What comes off the press</div>
 <div class="sheets" id="sheets"></div>
-<div class="hint">↻ Click a sheet to flip it</div>
-<div class="readout">
-<div class="stat"><div class="k">PDF pages</div><div class="v" id="st-pages">14</div></div>
-<div class="stat"><div class="k">Physical sheets</div><div class="v" id="st-sheets">7</div></div>
-<div class="stat"><div class="k">Printing</div><div class="v" id="st-print">4-4</div></div>
+<div class="hint">↻ click a sheet to turn it over</div>
+<div class="stats">
+<div class="stat"><div class="k">PDF pages</div><div class="v" id="st-p">14</div></div>
+<div class="stat"><div class="k">Sheets</div><div class="v" id="st-s">7</div></div>
+<div class="stat"><div class="k">Colour</div><div class="v">4-4</div></div>
+<div class="stat"><div class="k">Bleed per side</div><div class="v" id="st-b">4 mm</div></div>
 </div>
-<div class="note" id="st-note"></div>
+<div class="note" id="st-n"></div>
 </div>
 </section>
 </div>
 
 <script>
-var VARIANTS={
-hook:{pages:14,print:"4-4 double-sided",
-note:"Consecutive months land on the two sides of one sheet — January on the back of the cover, March on the back of February, and so on. Only the final side is blank. A customer holding 7 sheets and expecting 12 has not received a faulty product.",
-side:function(i){
-  if(i===0)return{nm:"Cover",dim:false};
-  if(i===13)return{nm:"blank",dim:true};
-  return{nm:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][i-1],dim:false};
-}},
-wireo:{pages:26,print:"4-4 double-sided",
-note:"Each month takes two sides: a photo and a grid. The sheet folds over the top so the photo sits on the upper panel with that month's grid below it — the calendar hangs open. Thirteen sheets, one month visible at a time.",
-side:function(i){
-  var M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-  if(i===0)return{nm:"Cover",dim:false};
-  if(i===25)return{nm:"blank",dim:true};
-  var m=M[Math.floor((i-1)/2)];
-  return (i%2===0)?{nm:m+" photo",dim:false}:{nm:m+" grid",dim:false};
-}}};
+var WIRE='<svg class="wire" viewBox="0 0 82 9" preserveAspectRatio="none" aria-hidden="true">'+
+ (function(){var s="";for(var x=4;x<80;x+=6){s+='<path d="M'+x+' 8 C'+(x+1)+' 2,'+(x+4)+' 2,'+(x+5)+' 8" fill="none" stroke="currentColor" stroke-width="1.1"/>'}return s})()+'</svg>';
+var M=["January","February","March","April","May","June","July","August","September","October","November","December"];
+var VAR={
+hook:{pages:14,bleed:"4 mm",
+ note:"Consecutive months fall on the two sides of one sheet — January on the back of the cover, March on the back of February. Only the last side is blank. A customer holding seven sheets and expecting twelve has not been sent a faulty product.",
+ side:function(i){
+   if(i===0)return{n:"Cover",k:"cover"};
+   if(i===13)return{n:"blank",k:"blank"};
+   return{n:M[i-1].slice(0,3),k:"grid"};}},
+wireo:{pages:26,bleed:"1.5 mm",
+ note:"Each month occupies two sides, a photo and a grid. The sheet folds over the top so the photo sits on the upper panel with that month's grid below it, and the calendar hangs open. Thirteen sheets, one month in view at a time.",
+ side:function(i){
+   if(i===0)return{n:"Cover",k:"cover"};
+   if(i===25)return{n:"blank",k:"blank"};
+   var m=M[Math.floor((i-1)/2)].slice(0,3);
+   return (i%2===0)?{n:m,k:"photo"}:{n:m,k:"grid"};}}};
 
-var current="hook";
+function faceHtml(d,idx){
+  var inner="";
+  if(d.k==="grid"){inner='<div class="minigrid">'+Array(28).join("x").split("x").map(function(){return"<i></i>"}).join("")+'</div>'}
+  else if(d.k==="photo"){inner='<div class="photo"></div>'}
+  return WIRE+'<div class="fbody"><div class="fnum">page '+(idx+1)+'</div>'+
+    '<div class="fname'+(d.k==="blank"?" q":"")+'">'+d.n+(d.k==="photo"?" photo":"")+'</div>'+inner+'</div>';
+}
+var cur="hook";
 function render(key){
-  current=key;
-  var v=VARIANTS[key],strip=document.getElementById("strip"),sheets=document.getElementById("sheets");
+  cur=key;
+  var v=VAR[key],strip=document.getElementById("strip"),sheets=document.getElementById("sheets");
   strip.innerHTML="";sheets.innerHTML="";
   for(var i=0;i<v.pages;i++){
-    var p=document.createElement("div");
-    p.className="pg";p.textContent=i+1;
-    p.style.animationDelay=(i*16)+"ms";
-    strip.appendChild(p);
+    var p=document.createElement("div");p.className="pg";p.textContent=i+1;strip.appendChild(p);
   }
-  var n=v.pages/2;
-  for(var s=0;s<n;s++){
-    var fi=s*2, bi=s*2+1, f=v.side(fi), b=v.side(bi);
-    var btn=document.createElement("button");
-    btn.className="sheet";btn.type="button";
-    btn.setAttribute("aria-label","Sheet "+(s+1)+", front "+f.nm+", back "+b.nm);
-    btn.innerHTML='<div class="sheet-inner" style="animation-delay:'+(220+s*55)+'ms">'
-      +'<div class="face f"><div class="wire"></div><div class="no">page '+(fi+1)+'</div>'
-      +'<div class="nm'+(f.dim?" dim":"")+'">'+f.nm+'</div></div>'
-      +'<div class="face b"><div class="wire"></div><div class="no">page '+(bi+1)+'</div>'
-      +'<div class="nm'+(b.dim?" dim":"")+'">'+b.nm+'</div></div></div>'
-      +'<div class="sheet-cap">sheet '+(s+1)+'</div>';
-    (function(el,a,c){
-      el.addEventListener("click",function(){
-        el.classList.toggle("flip");
-        var lit=el.classList.contains("flip")?c:a;
-        var pgs=document.querySelectorAll("#strip .pg");
-        pgs[a].classList.remove("lit");pgs[c].classList.remove("lit");
-        if(pgs[lit])pgs[lit].classList.add("lit");
-      });
-    })(btn,fi,bi);
+  for(var s=0;s<v.pages/2;s++){
+    var fi=s*2,bi=s*2+1,f=v.side(fi),b=v.side(bi);
+    var btn=document.createElement("button");btn.className="sh";btn.type="button";
+    btn.setAttribute("aria-label","Sheet "+(s+1)+", front page "+(fi+1)+", back page "+(bi+1));
+    btn.innerHTML='<div class="sh-in"><div class="face fr">'+faceHtml(f,fi)+'</div>'+
+      '<div class="face bk">'+faceHtml(b,bi)+'</div></div>'+
+      '<div class="shcap">sheet '+(s+1)+'</div>';
+    (function(el,a,c){el.addEventListener("click",function(){
+      el.classList.toggle("f");
+      var pgs=document.querySelectorAll("#strip .pg");
+      pgs[a].classList.remove("lit");pgs[c].classList.remove("lit");
+      var lit=el.classList.contains("f")?c:a;
+      if(pgs[lit])pgs[lit].classList.add("lit");
+    })})(btn,fi,bi);
     sheets.appendChild(btn);
   }
-  document.getElementById("st-pages").textContent=v.pages;
-  document.getElementById("st-sheets").textContent=n;
-  document.getElementById("st-print").textContent="4-4";
-  document.getElementById("st-note").textContent=v.note;
+  document.getElementById("st-p").textContent=v.pages;
+  document.getElementById("st-s").textContent=v.pages/2;
+  document.getElementById("st-b").textContent=v.bleed;
+  document.getElementById("st-n").textContent=v.note;
   document.getElementById("v-hook").setAttribute("aria-pressed",key==="hook");
   document.getElementById("v-wireo").setAttribute("aria-pressed",key==="wireo");
 }
@@ -278,33 +281,99 @@ render("hook");
 </script>
 
 <style>
-.dec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow);margin-top:22px}
-.dec input{width:100%;font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;padding:14px 15px;border-radius:10px;
-border:1px solid var(--line);background:var(--paper);color:var(--ink);margin-bottom:8px}
-.dec input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
-.samples{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:18px}
-.samples button{font:11.5px/1 ui-monospace,monospace;padding:7px 11px;border-radius:999px;border:1px solid var(--line);
+.hang{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+@media(max-width:620px){.hang{grid-template-columns:1fr}}
+.hcard{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:22px;box-shadow:var(--shadow)}
+.hcard h3{font-size:15px;margin-bottom:4px}
+.hcard .sub{font:400 11px/1 var(--mono);color:var(--ink2);margin-bottom:18px}
+.hcard p{font-size:14px;color:var(--ink2);margin:16px 0 0}
+.wall{display:flex;justify-content:center;padding:6px 0}
+</style>
+
+<div class="wrap">
+<section>
+<div class="shead">On the wall</div>
+<h2>Why the backs matter</h2>
+<p class="intro">The two bindings hang differently, and that is what decides whether a printed side is ever seen.</p>
+<div class="hang">
+
+<div class="hcard">
+<h3>Wire hanger</h3>
+<div class="sub">7 sheets · one panel in view</div>
+<div class="wall">
+<svg viewBox="0 0 150 130" width="100%" height="130" role="img" aria-label="A hook-bound calendar hanging flat, showing one panel, with the reverse of the sheet facing the wall">
+<line x1="0" y1="18" x2="150" y2="18" stroke="var(--line)" stroke-width="2"/>
+<path d="M75 18 l0 -7 a5 5 0 1 1 5 5" fill="none" stroke="var(--ink2)" stroke-width="1.6"/>
+<rect x="45" y="22" width="60" height="78" fill="var(--stock)" stroke="var(--line)"/>
+<g stroke="var(--ink2)" stroke-width="1.1" fill="none" opacity=".5">
+<path d="M52 26 c1 -5 4 -5 5 0"/><path d="M62 26 c1 -5 4 -5 5 0"/>
+<path d="M72 26 c1 -5 4 -5 5 0"/><path d="M82 26 c1 -5 4 -5 5 0"/>
+<path d="M92 26 c1 -5 4 -5 5 0"/></g>
+<rect x="52" y="36" width="46" height="26" fill="var(--accent)" opacity=".35"/>
+<g fill="var(--ink2)" opacity=".4">
+<rect x="52" y="68" width="46" height="2"/><rect x="52" y="74" width="46" height="2"/>
+<rect x="52" y="80" width="46" height="2"/><rect x="52" y="86" width="46" height="2"/></g>
+<text x="75" y="118" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="var(--ink2)">front of sheet 1</text>
+</svg>
+</div>
+<p>Flip a sheet over the top and it rests against the wall. Whatever is printed on its back is no longer visible, which is exactly what customers write in about.</p>
+</div>
+
+<div class="hcard">
+<h3>Wire-O</h3>
+<div class="sub">13 sheets · hangs open</div>
+<div class="wall">
+<svg viewBox="0 0 150 130" width="100%" height="130" role="img" aria-label="A Wire-O calendar hanging open, with a photo panel above the month grid panel">
+<line x1="0" y1="8" x2="150" y2="8" stroke="var(--line)" stroke-width="2"/>
+<circle cx="75" cy="12" r="2.4" fill="none" stroke="var(--ink2)" stroke-width="1.4"/>
+<rect x="45" y="16" width="60" height="42" fill="var(--stock)" stroke="var(--line)"/>
+<rect x="50" y="21" width="50" height="32" fill="var(--accent)" opacity=".35"/>
+<g stroke="var(--ink2)" stroke-width="1.1" fill="none" opacity=".5">
+<path d="M52 62 c1 -5 4 -5 5 0"/><path d="M62 62 c1 -5 4 -5 5 0"/>
+<path d="M72 62 c1 -5 4 -5 5 0"/><path d="M82 62 c1 -5 4 -5 5 0"/>
+<path d="M92 62 c1 -5 4 -5 5 0"/></g>
+<rect x="45" y="62" width="60" height="42" fill="var(--stock)" stroke="var(--line)"/>
+<g fill="var(--ink2)" opacity=".4">
+<rect x="51" y="70" width="48" height="2"/><rect x="51" y="77" width="48" height="2"/>
+<rect x="51" y="84" width="48" height="2"/><rect x="51" y="91" width="48" height="2"/></g>
+<text x="75" y="118" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="var(--ink2)">photo above, grid below</text>
+</svg>
+</div>
+<p>The sheet folds over the top, so its back becomes the upper panel. Both printed sides are in view at once, which is why this variant needs twice the pages.</p>
+</div>
+
+</div>
+</section>
+</div>
+
+<style>
+.dec input{width:100%;font:400 13.5px/1.5 var(--mono);padding:14px 15px;border-radius:3px;
+border:1px solid var(--line);background:var(--paper);color:var(--ink);margin-bottom:9px}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:20px}
+.chips button{font:400 11.5px/1 var(--mono);padding:8px 11px;border-radius:3px;border:1px solid var(--line);
 background:none;color:var(--ink2);cursor:pointer}
-.samples button:hover{border-color:var(--accent);color:var(--accent)}
-.rows{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.row{display:grid;grid-template-columns:130px 1fr;gap:14px;background:var(--card);padding:12px 15px;font-size:14.5px;align-items:baseline}
-.row .k{font:11px/1.5 ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.chips button:hover{border-color:var(--accent);color:var(--accent)}
+.rows{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.row{display:grid;grid-template-columns:140px 1fr;gap:14px;background:var(--card);padding:12px 15px;font-size:14.5px;align-items:baseline}
+.row .k{font:500 10.5px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
 .row .v b{color:var(--accent)}
-.verdict{margin-top:16px;border-radius:10px;padding:15px 17px;font-size:15px;line-height:1.55;background:var(--accent-soft)}
+.say{margin-top:16px;border-radius:3px;padding:15px 17px;font-size:15px;line-height:1.55;background:var(--accent-soft)}
 @media(max-width:560px){.row{grid-template-columns:1fr;gap:3px}}
 </style>
 
 <div class="wrap">
 <section id="decoder">
-<div class="shead">The tool</div>
+<div class="shead">Tool 01</div>
 <h2>Decode a product UID</h2>
-<p class="intro">The UID on the order answers most questions before you open anything else. Paste one in.</p>
+<p class="intro">The UID on the order answers most of the question before you open anything else.</p>
 
-<div class="dec">
-<input id="uid" spellcheck="false" placeholder="wall_calendar_product_pf_sq210x210_..._cl_4-4_bt_wire-o-top_..._hor">
-<div class="samples">
+<div class="panel dec marks">
+<label class="plabel" for="uid">Product UID</label>
+<input id="uid" spellcheck="false" placeholder="wall_calendar_product_pf_sq210x210_…_cl_4-4_bt_wire-o-top_…_hor">
+<div class="chips">
 <button data-u="wall_calendar_product_pf_sq210x210_pt_250-gsm-coated-silk_cl_4-4_bt_wire-o-top_ct_none_prt_none_hor">21×21 Wire-O</button>
 <button data-u="wall_calendar_product_pf_sq210x210_pt_250-gsm-coated-silk_cl_4-4_bt_wire-with-hook-top_ct_none_prt_none_hor">21×21 hanger</button>
+<button data-u="wall-calendars_pf_a4_pt_250-gsm-coated-silk_cl_4-4_bt_wire-o-top_hor">A4 Wire-O</button>
 <button data-u="wall-calendars_pf_a4_pt_250-gsm-coated-silk_cl_4-4_bt_wire-with-hook-top_ver">A4 portrait</button>
 <button data-u="wall_calendar_product_pf_lt_pt_100-lb-cover-coated-silk_cl_4-0_bt_wire-with-hook-top_ct_none_prt_none_ver">Letter single-sided</button>
 </div>
@@ -313,37 +382,41 @@ background:none;color:var(--ink2);cursor:pointer}
 <div class="row"><div class="k">Orientation</div><div class="v" id="d-ori">—</div></div>
 <div class="row"><div class="k">Printing</div><div class="v" id="d-prt">—</div></div>
 <div class="row"><div class="k">Binding</div><div class="v" id="d-bnd">—</div></div>
-<div class="row"><div class="k">Expected file</div><div class="v" id="d-pgs">—</div></div>
+<div class="row"><div class="k">Required file</div><div class="v" id="d-pgs">—</div></div>
 </div>
-<div class="verdict" id="d-say">Paste a UID above, or try one of the examples.</div>
+<div class="say" id="d-say">Paste a UID, or try one of the examples.</div>
 </div>
 </section>
 </div>
 
 <script>
-var FMT={sq210x210:"21 × 21 cm square",a4:"A4 (21 × 29.7 cm)",a3:"A3 (29.7 × 42 cm)",lt:'Letter (8.5 × 11 in)',
-"400x148":"Slim (40 × 14.8 cm)","sq8-5x8-5":"8.5 × 8.5 in square"};
+var FMT={sq210x210:"21 × 21 cm square",a4:"A4 (21 × 29.7 cm)",a3:"A3 (29.7 × 42 cm)",
+lt:"Letter (8.5 × 11 in)","400x148":"Slim (40 × 14.8 cm)","sq8-5x8-5":"8.5 × 8.5 in square",
+"lt-a4":"Unified Letter / A4 — design canvas is 8 × 12 in",
+"8x12-inch-a4":"Unified Letter / A4 — design canvas is 8 × 12 in",
+"5-5x8-5-inch-a5":"Unified A5 — design canvas is 5.5 × 8.5 in",
+"11x16-5-inch-a3":"Unified Ledger / A3","8-5x8-5-inch-210x210-mm":"Unified 8.5 × 8.5 in / 21 × 21 cm"};
 function decode(u){
   u=(u||"").trim().toLowerCase();
-  var out={fmt:"—",ori:"—",prt:"—",bnd:"—",pgs:"—",say:"Paste a UID above, or try one of the examples."};
-  if(!u)return out;
+  var o={fmt:"—",ori:"—",prt:"—",bnd:"—",pgs:"—",say:"Paste a UID, or try one of the examples."};
+  if(!u)return o;
   var f=u.match(/_pf_([a-z0-9\-]+?)_pt_/);
-  out.fmt=f?(FMT[f[1]]||f[1]):"not found";
-  out.ori=/_ver\b|_ver$/.test(u)?"Portrait / vertical":(/_hor\b|_hor$/.test(u)?"Horizontal / landscape":"not stated");
-  var single=/_cl_4-0_/.test(u), dbl=/_cl_4-4_/.test(u);
-  out.prt=single?"<b>4-0 — single-sided</b>, blank backs":(dbl?"<b>4-4 — double-sided</b>":"not found");
-  var wireo=/_bt_wire-o-top/.test(u), hook=/_bt_wire-with-hook-top/.test(u);
-  out.bnd=wireo?"Wire-O, hangs open":(hook?"Wire hanger / hook":"not found");
-  if(wireo){out.pgs="<b>26 pages</b> → 13 sheets";
-    out.say="This is the larger variant. The file must be exactly 26 pages: cover, then a photo and a grid side for each month, ending with one blank. The customer gets 13 sheets and the calendar hangs open.";}
-  else if(hook&&single){out.pgs="<b>14 pages</b> → 14 sheets";
-    out.say="The single-sided variant — blank backs, so every page is its own sheet. This exists only in Letter size for US and Canada delivery.";}
-  else if(hook){out.pgs="<b>14 pages</b> → 7 sheets";
-    out.say="The compact variant. The file must be exactly 14 pages, printed on 7 sheets with months on both sides. If the customer wants a sheet per month, they want the Wire-O version instead.";}
-  else if(out.fmt!=="not found"){out.pgs="—";out.say="Binding not recognised. Download the template for this exact UID from the catalogue and check its page count."}
-  return out;
+  o.fmt=f?(FMT[f[1]]||f[1]):"not found";
+  o.ori=/_ver(_|\b|$)/.test(u)?"Portrait":(/_hor(_|\b|$)/.test(u)?"Horizontal":"not stated");
+  var one=/_cl_4-0_/.test(u),two=/_cl_4-4_/.test(u);
+  o.prt=one?"<b>4-0 — single-sided</b>, blank backs":(two?"<b>4-4 — double-sided</b>":"not found");
+  var wo=/_bt_wire-o-top/.test(u),hk=/_bt_wire-with-hook-top/.test(u);
+  o.bnd=wo?"Wire-O, hangs open":(hk?"Wire hanger":"not found");
+  if(wo){o.pgs="<b>26 pages</b> → 13 sheets";
+    o.say="The larger variant. The file must be exactly 26 pages: cover, then a photo side and a grid side for each month, ending in one blank. Thirteen sheets, hanging open. Bleed on these templates is 1.5 mm a side, not 4 mm.";}
+  else if(hk&&one){o.pgs="<b>14 pages</b> → 14 sheets";
+    o.say="The single-sided variant — blank backs, so every page is its own sheet. It exists only in Letter size for delivery inside the US and Canada.";}
+  else if(hk){o.pgs="<b>14 pages</b> → 7 sheets";
+    o.say="The compact variant. The file must be exactly 14 pages, printed on 7 sheets with months on both sides. A customer who wants a sheet per month wants the Wire-O version instead.";}
+  else if(o.fmt!=="not found"){o.say="Binding not recognised. Download the template for this exact UID and check its page count."}
+  return o;
 }
-function run(){
+function runDec(){
   var d=decode(document.getElementById("uid").value);
   document.getElementById("d-fmt").textContent=d.fmt;
   document.getElementById("d-ori").textContent=d.ori;
@@ -352,89 +425,81 @@ function run(){
   document.getElementById("d-pgs").innerHTML=d.pgs;
   document.getElementById("d-say").textContent=d.say;
 }
-document.getElementById("uid").addEventListener("input",run);
-document.querySelectorAll(".samples button").forEach(function(b){
-  b.addEventListener("click",function(){document.getElementById("uid").value=b.dataset.u;run()});
-});
+document.getElementById("uid").addEventListener("input",runDec);
+document.querySelectorAll(".chips button").forEach(function(b){
+  b.addEventListener("click",function(){document.getElementById("uid").value=b.dataset.u;runDec()})});
 </script>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
-(function(){
-  if(window.pdfjsLib){
-    try{pdfjsLib.GlobalWorkerOptions.workerSrc=
-      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"}catch(e){}
-  }
-})();
+(function(){if(window.pdfjsLib){try{pdfjsLib.GlobalWorkerOptions.workerSrc=
+"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"}catch(e){}}})();
 </script>
 
 <style>
-.drop{margin-top:24px;background:var(--card);border:2px dashed var(--line);border-radius:16px;
+.drop{margin-top:22px;background:var(--card);border:1px dashed var(--line);border-radius:3px;
 padding:38px 24px;text-align:center;transition:.18s;cursor:pointer;display:block}
 .drop:hover,.drop.over{border-color:var(--accent);background:var(--accent-soft)}
 .drop input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-.drop .big2{font-size:17px;font-weight:600;margin-bottom:6px}
-.drop .sm{color:var(--ink2);font-size:14px}
-.priv{margin-top:10px;font:11.5px/1.5 ui-monospace,monospace;color:var(--ink2);text-align:center}
+.drop .d1{font-size:16.5px;font-weight:600;margin-bottom:5px}
+.drop .d2{color:var(--ink2);font-size:14px}
+.priv{margin-top:10px;font:400 11.5px/1.5 var(--mono);color:var(--ink2);text-align:center}
 .res{margin-top:18px;display:none}
 .res.on{display:block}
-.resgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);
-border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:16px}
+.cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:1px;background:var(--line);
+border:1px solid var(--line);border-radius:3px;overflow:hidden;margin-bottom:14px}
 .cell{background:var(--card);padding:15px 17px}
-.cell .k{font:10.5px/1 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);margin-bottom:7px}
-.cell .v{font-size:19px;font-weight:650;letter-spacing:-.02em}
-.cell .v small{font-size:12.5px;font-weight:400;color:var(--ink2);display:block;margin-top:3px;letter-spacing:0}
-.flag{border-radius:12px;padding:16px 19px;margin-bottom:10px;font-size:15px;line-height:1.6;border:1px solid var(--line);background:var(--card)}
-.flag.ok{border-left:4px solid #4f7a4f}
-.flag.warn{border-left:4px solid var(--accent);background:var(--accent-soft)}
-.flag b{display:block;margin-bottom:3px}
-.cases{display:grid;gap:16px;margin-top:24px}
-.case{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
-.case summary{cursor:pointer;padding:18px 22px;font-size:16.5px;font-weight:600;list-style:none;display:flex;gap:14px;align-items:flex-start}
-.case summary::-webkit-details-marker{display:none}
-.case summary::before{content:"“";font-size:30px;line-height:.75;color:var(--accent);flex:0 0 auto}
-.case[open] summary{border-bottom:1px solid var(--line)}
-.case .body{padding:18px 22px 20px}
-.case .body p:last-child{margin-bottom:0}
-.verdict-line{display:inline-block;font:11px/1 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;
-padding:6px 10px;border-radius:999px;margin-bottom:12px}
-.vl-no{background:var(--accent-soft);color:var(--accent)}
-.vl-yes{background:var(--accent-soft);color:var(--accent)}
+.cell .k{font:500 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);margin-bottom:7px}
+.cell .v{font-size:19px;font-weight:600;font-family:var(--display)}
+.cell .v small{font:400 11.5px/1.4 var(--mono);color:var(--ink2);display:block;margin-top:4px}
+.flag{border-radius:3px;padding:14px 17px;margin-bottom:9px;font-size:14.5px;line-height:1.55;
+border:1px solid var(--line);border-left-width:3px;background:var(--card);max-width:none}
+.flag.ok{border-left-color:var(--ok);background:var(--ok-soft)}
+.flag.warn{border-left-color:var(--warn);background:var(--warn-soft)}
+.flag b{display:block;margin-bottom:3px;font-weight:600}
 </style>
 
 <div class="wrap">
 <section id="filecheck">
-<div class="shead">The other tool</div>
+<div class="shead">Tool 02</div>
 <h2>Check the customer's file</h2>
-<p class="intro">Drop in the PDF they uploaded, or the template they built on. It reads the page count and trim size and tells you whether they match. If you filled in a UID above, it cross-checks against that too.</p>
+<p class="intro">Drop in the PDF they uploaded, or the template they built on. It measures page count, trim size and image resolution. Fill in a UID above and it cross-checks against that too.</p>
 
 <label class="drop" id="drop">
 <input type="file" id="pdf" accept="application/pdf,.pdf">
-<div class="big2">Drop a PDF here, or click to choose</div>
-<div class="sm">Page count, page size, and what they add up to</div>
+<div class="d1">Drop a PDF here, or click to choose</div>
+<div class="d2">Page count, trim size, image resolution, export format</div>
 </label>
-<div class="priv">Read in your browser. Nothing is uploaded anywhere.</div>
+<div class="priv">read in your browser · nothing is uploaded</div>
 
 <div class="res" id="res">
-<div class="resgrid">
+<div class="cells">
 <div class="cell"><div class="k">Pages</div><div class="v" id="r-pages">—</div></div>
 <div class="cell"><div class="k">Sheets</div><div class="v" id="r-sheets">—</div></div>
 <div class="cell"><div class="k">Page size</div><div class="v" id="r-size">—</div></div>
-<div class="cell"><div class="k">Lowest image DPI</div><div class="v" id="r-dpi">—</div></div>
+<div class="cell"><div class="k">Lowest image</div><div class="v" id="r-dpi">—</div></div>
 </div>
 <div id="r-flags"></div>
 </div>
 </section>
+</div>
 
 <script>
 (function(){
 var REF=[
- {w:213,h:213,label:"the 21 × 21 cm Wire-O template",pages:26},
  {w:218,h:218,label:"the 21 × 21 cm wire hanger template",pages:14},
- {w:218,h:305,label:"an A4 portrait wire hanger file",pages:14}
+ {w:213,h:213,label:"the 21 × 21 cm Wire-O template",pages:26},
+ {w:218,h:305,label:"the A4 portrait wire hanger template",pages:14},
+ {w:305,h:218,label:"the A4 landscape wire hanger template",pages:14},
+ {w:300,h:213,label:"the A4 landscape Wire-O template",pages:26},
+ {w:305,h:428,label:"the A3 portrait wire hanger template",pages:14},
+ {w:211.2,h:312.8,label:"the unified Letter/A4 portrait template (8 × 12 in canvas)",pages:14},
+ {w:312.8,h:211.2,label:"the unified Letter/A4 landscape template (8 × 12 in canvas)",pages:14},
+ {w:147.7,h:223.9,label:"the unified A5 portrait template (5.5 × 8.5 in canvas)",pages:14},
+ {w:223.9,h:147.7,label:"the unified A5 landscape template (5.5 × 8.5 in canvas)",pages:14}
 ];
-var MM=25.4/72;
-function mm(pt){return Math.round(pt*MM*10)/10}
+var MMF=25.4/72;
+function mm(pt){return Math.round(pt*MMF*10)/10}
 function near(a,b){return Math.abs(a-b)<=1.2}
 var drop=document.getElementById("drop"),inp=document.getElementById("pdf"),res=document.getElementById("res");
 
@@ -446,18 +511,17 @@ drop.addEventListener("drop",function(ev){
   var f=ev.dataTransfer&&ev.dataTransfer.files&&ev.dataTransfer.files[0];if(f)go(f)});
 inp.addEventListener("change",function(){if(inp.files[0])go(inp.files[0])});
 
-function paint(pages,sheets,size,flags,dpi){
-  document.getElementById("r-pages").textContent=pages;
-  document.getElementById("r-sheets").textContent=sheets;
-  document.getElementById("r-dpi").innerHTML=dpi||"—";
+function show(p,s,size,flags,dpi){
+  document.getElementById("r-pages").textContent=p;
+  document.getElementById("r-sheets").textContent=s;
   document.getElementById("r-size").innerHTML=size;
+  document.getElementById("r-dpi").innerHTML=dpi||"—";
   document.getElementById("r-flags").innerHTML=flags.map(function(f){
     return '<div class="flag '+f.t+'"><b>'+f.h+'</b>'+f.b+'</div>'}).join("");
   res.classList.add("on");
 }
-function fail(msg){paint("—","—","—",[{t:"warn",h:"Couldn't read that file",b:msg}],"—")}
+function fail(m){show("—","—","—",[{t:"warn",h:"Could not read that file",b:m}],"—")}
 
-// smallest effective DPI of placed images, by tracking the transform matrix
 function mul(m,c){return[
  m[0]*c[0]+m[1]*c[2], m[0]*c[1]+m[1]*c[3],
  m[2]*c[0]+m[3]*c[2], m[2]*c[1]+m[3]*c[3],
@@ -470,7 +534,6 @@ function pageDpi(page){
       if(fn===O.save||fn===O.beginGroup){st.push(ctm.slice())}
       else if(fn===O.restore||fn===O.endGroup){ctm=st.pop()||[1,0,0,1,0,0]}
       else if(fn===O.transform){ctm=mul(a,ctm)}
-      // form XObjects carry their own matrix; images often sit inside them
       else if(fn===O.paintFormXObjectBegin){st.push(ctm.slice());if(a&&a[0])ctm=mul(a[0],ctm)}
       else if(fn===O.paintFormXObjectEnd){ctm=st.pop()||[1,0,0,1,0,0]}
       else if(fn===O.paintImageXObject||fn===O.paintInlineImageXObject){
@@ -478,10 +541,9 @@ function pageDpi(page){
         if(fn===O.paintInlineImageXObject&&a[0]){pw=a[0].width;ph=a[0].height}
         else if(a.length>=3&&typeof a[1]==="number"){pw=a[1];ph=a[2]}
         if(!pw||!ph)continue;
-        var w=Math.sqrt(ctm[0]*ctm[0]+ctm[1]*ctm[1]),
-            h=Math.sqrt(ctm[2]*ctm[2]+ctm[3]*ctm[3]);
-        if(w<9||h<9)continue;              // ignore tiny decorations
-        if(pw<60&&ph<60)continue;           // ignore masks and swatches
+        var w=Math.sqrt(ctm[0]*ctm[0]+ctm[1]*ctm[1]),h=Math.sqrt(ctm[2]*ctm[2]+ctm[3]*ctm[3]);
+        if(w<9||h<9)continue;
+        if(pw<60&&ph<60)continue;
         var d=Math.min(pw*72/w,ph*72/h);
         if(d>1&&(lo===null||d<lo))lo=d;
       }
@@ -491,17 +553,15 @@ function pageDpi(page){
 }
 
 function go(file){
-  if(!window.pdfjsLib){fail("The PDF reader didn't load — check the connection and reload.");return}
+  if(!window.pdfjsLib){fail("The PDF reader did not load. Check the connection and reload the page.");return}
   var fr=new FileReader();
-  fr.onerror=function(){fail("The file couldn't be opened.")};
+  fr.onerror=function(){fail("The file could not be opened.")};
   fr.onload=function(){
-    try{
-      pdfjsLib.getDocument({data:new Uint8Array(fr.result)}).promise
-        .then(analyse)
-        .catch(function(e){fail(e&&e.name==="PasswordException"
-          ?"This PDF is password-protected. Print-ready files must not carry password protection — ask the customer to export it again without."
-          :((e&&e.message)||"It may not be a PDF."))});
-    }catch(e){fail("The PDF reader could not start.")}
+    try{pdfjsLib.getDocument({data:new Uint8Array(fr.result)}).promise.then(analyse)
+      .catch(function(e){fail(e&&e.name==="PasswordException"
+        ?"This PDF is password-protected. Print-ready files must not carry password protection — ask for an export without it."
+        :((e&&e.message)||"It may not be a PDF."))})}
+    catch(e){fail("The PDF reader could not start.")}
   };
   fr.readAsArrayBuffer(file);
 }
@@ -510,143 +570,152 @@ function analyse(doc){
   var n=doc.numPages,jobs=[];
   for(var i=1;i<=n;i++)jobs.push(doc.getPage(i));
   Promise.all(jobs).then(function(pp){
-    var dims=pp.map(function(p){var v=p.getViewport({scale:1});
-      return {w:mm(v.width),h:mm(v.height)}});
-    var keys=[],uniq=[];
-    dims.forEach(function(d){var k=d.w+"x"+d.h;if(keys.indexOf(k)<0){keys.push(k);uniq.push(d)}});
-    var first=dims[0], flags=[];
-    var sizeTxt=first.w+" × "+first.h+" mm"+(uniq.length>1?
-      '<small>'+uniq.length+' different sizes in this file</small>':'');
+    var dims=pp.map(function(p){var v=p.getViewport({scale:1});return{w:mm(v.width),h:mm(v.height)}});
+    var seen=[],uniq=[];
+    dims.forEach(function(d){var k=d.w+"x"+d.h;if(seen.indexOf(k)<0){seen.push(k);uniq.push(d)}});
+    var first=dims[0],flags=[];
+    var sizeTxt=first.w+" × "+first.h+"<small>mm"+(uniq.length>1?" · "+uniq.length+" sizes in file":"")+"</small>";
 
-    // page count
     if(n===14) flags.push({t:"ok",h:"14 pages — the wire hanger structure",
       b:"Cover, twelve months, one blank side, printed on 7 sheets."});
     else if(n===26) flags.push({t:"ok",h:"26 pages — the Wire-O structure",
       b:"Cover, then a photo and a grid side per month, one blank, printed on 13 sheets."});
     else flags.push({t:"warn",h:n+" pages — not a calendar page count",
-      b:"Wall calendars take exactly 14 or 26 pages. A file with any other count is rejected on upload."});
+      b:"Wall calendars take exactly 14 or 26 pages. Any other count is rejected on upload."});
 
-    if(uniq.length>1) flags.push({t:"warn",h:"Pages are not all the same size",
-      b:"Every page must share one trim size. Mixed sizes are a common cause of rejection."});
+    if(uniq.length>1) flags.push({t:"warn",h:"Pages are not all one size",
+      b:"Every page must share a trim size. Mixed sizes are a common cause of rejection."});
 
-    // known template match
     var hit=null;
     REF.forEach(function(r){if(!hit&&near(r.w,first.w)&&near(r.h,first.h))hit=r});
     if(hit){
       if(hit.pages===n) flags.push({t:"ok",h:"Trim size matches "+hit.label,
         b:"Page count and dimensions agree."});
       else flags.push({t:"warn",h:"Built on "+hit.label+", but the page count disagrees",
-        b:"That template is "+hit.pages+" pages and this file is "+n+". The artwork is probably aimed at the wrong variant — have them rebuild on the template for the product they are ordering."});
-    } else {
-      flags.push({t:"",h:"No stored reference for this page size",
-        b:"Only the 21 × 21 templates and A4 portrait are stored here. Page counts hold for every size, but bleed differs between products — download the template for the exact UID and compare. This tool checks page count and size only, never artwork, bleed coverage, resolution or page order."});
-    }
+        b:"That template is "+hit.pages+" pages and this file has "+n+". The artwork is aimed at the wrong variant — have them rebuild on the template for the product being ordered."});
+    } else flags.push({t:"",h:"No stored reference for this page size",
+      b:"The 21 × 21, A4, A3 and unified 8 × 12 in templates are stored here; slim, Ledger and the US Letter sizes are not. Page counts hold for every size, but bleed differs — download the template for the exact UID and compare."});
 
-    // UID cross-check
-    var u=(document.getElementById("uid").value||"").toLowerCase(), exp=0;
-    var single=/_cl_4-0_/.test(u);
-    if(single) flags.push({t:"",h:"Single-sided product",
-      b:"The UID says 4-0, so every page is its own sheet — the usual halving does not apply here."});
+    var u=(document.getElementById("uid").value||"").toLowerCase(),exp=0;
+    var one=/_cl_4-0_/.test(u);
+    if(one) flags.push({t:"",h:"Single-sided product",
+      b:"The UID says 4-0, so every page is its own sheet and the usual halving does not apply."});
     if(/_bt_wire-o-top/.test(u))exp=26; else if(/_bt_wire-with-hook-top/.test(u))exp=14;
     if(exp&&exp===n) flags.push({t:"ok",h:"Matches the UID above",
       b:"The product expects "+exp+" pages and the file has "+n+"."});
     else if(exp) flags.push({t:"warn",h:"Does not match the UID above",
-      b:"That product expects exactly "+exp+" pages; this file has "+n+". This is why the upload is being rejected — the customer needs the other binding variant, or a file rebuilt for the one they ordered."});
+      b:"That product expects exactly "+exp+" pages and this file has "+n+". This is why the upload is being rejected — the customer needs the other binding variant, or a file rebuilt for the one they ordered."});
 
-    var sheets=single?n:(n%2===0?n/2:"—");
-    paint(n,sheets,sizeTxt,flags,"reading…");
+    var sheets=one?n:(n%2===0?n/2:"—");
+    show(n,sheets,sizeTxt,flags,"reading…");
 
-    Promise.all([doc.getMetadata().catch(function(){return null}),
-                 Promise.all(pp.map(pageDpi))]).then(function(r){
-      var md=r[0],dpis=r[1].filter(function(x){return x});
-      var raw="";
+    Promise.all([doc.getMetadata().catch(function(){return null}),Promise.all(pp.map(pageDpi))])
+    .then(function(r){
+      var md=r[0],dpis=r[1].filter(function(x){return x}),raw="";
       try{raw=(md&&md.metadata&&md.metadata.getRaw&&md.metadata.getRaw())||""}catch(e){}
       var xm=/GTS_PDFXVersion[^A-Za-z0-9]*[>="']\s*([^<"']+)/.exec(raw),xv=xm?xm[1].trim():"";
-      if(/PDF\/X-4/i.test(xv)) flags.push({t:"ok",h:"Exported as PDF/X-4",
-        b:"Matches the required export format."});
+      if(/PDF\/X-4/i.test(xv)) flags.push({t:"ok",h:"Exported as PDF/X-4",b:"Matches the required export format."});
       else if(xv) flags.push({t:"warn",h:"Exported as "+xv+", not PDF/X-4",
         b:"Print-ready files should be PDF/X-4 with a GRACoL 2006 output intent."});
       else flags.push({t:"",h:"No PDF/X marker in the metadata",
-        b:"Print-ready files should be exported as PDF/X-4. Some tools leave the marker out, so this on its own does not prove the file is wrong."});
+        b:"Print-ready files should be exported as PDF/X-4. Some tools omit the marker, so this alone does not prove the file is wrong."});
 
-      var lo=dpis.length?Math.min.apply(null,dpis):null,dtxt="—";
+      var lo=dpis.length?Math.min.apply(null,dpis):null,dt="—";
       if(lo){
-        dtxt=Math.round(lo)+"<small>dpi, lowest placed image</small>";
+        dt=Math.round(lo)+"<small>dpi at printed size</small>";
         if(lo<150) flags.push({t:"warn",h:"Images below the 150 dpi guideline",
-          b:"The lowest placed image works out at roughly "+Math.round(lo)+" dpi at printed size, against a 150–300 dpi guideline. It may print soft. This is estimated from the page contents — treat it as a reason to look, not a verdict."});
+          b:"The lowest placed image works out at roughly "+Math.round(lo)+" dpi at printed size, against a 150–300 dpi guideline, so it may print soft. Estimated from page contents — a reason to look, not a verdict."});
         else if(lo>320) flags.push({t:"",h:"Images above 300 dpi",
           b:"Resolution beyond 300 dpi adds nothing to the print and can slow processing."});
-        else flags.push({t:"ok",h:"Image resolution is within guideline",
+        else flags.push({t:"ok",h:"Image resolution within guideline",
           b:"The lowest placed image is roughly "+Math.round(lo)+" dpi, inside the 150–300 dpi range."});
       }
-      paint(n,sheets,sizeTxt,flags,dtxt);
-    }).catch(function(){paint(n,sheets,sizeTxt,flags,"—")});
+      show(n,sheets,sizeTxt,flags,dt);
+    }).catch(function(){show(n,sheets,sizeTxt,flags,"—")});
   }).catch(function(){fail("The pages could not be measured.")});
 }
 })();
 </script>
 
+<style>
+.cases{display:grid;gap:14px;margin-top:22px}
+.case{background:var(--card);border:1px solid var(--line);border-radius:3px;overflow:hidden;box-shadow:var(--shadow)}
+.case summary{cursor:pointer;padding:18px 22px;font-size:16px;font-weight:600;list-style:none;
+display:flex;gap:13px;align-items:baseline;font-family:var(--display)}
+.case summary::-webkit-details-marker{display:none}
+.case summary::before{content:"›";color:var(--accent);font-size:18px;transition:transform .2s;display:inline-block}
+.case[open] summary::before{transform:rotate(90deg)}
+.case[open] summary{border-bottom:1px solid var(--line)}
+.cbody{padding:18px 22px 20px}
+.cbody p:last-child{margin-bottom:0}
+.tagline{display:inline-block;font:500 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;
+padding:6px 10px;border-radius:3px;margin-bottom:13px;background:var(--accent-soft);color:var(--accent)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+@media(max-width:640px){.split{grid-template-columns:1fr}}
+.col{border:1px solid var(--line);border-radius:3px;padding:20px 22px;background:var(--card);box-shadow:var(--shadow)}
+.col h3{font-size:13px;margin-bottom:14px;font-family:var(--mono);font-weight:500;letter-spacing:.1em;text-transform:uppercase}
+.col.y h3{color:var(--ok)} .col.n h3{color:var(--warn)}
+.col ul{margin:0;padding-left:17px}
+.col li{margin-bottom:11px;font-size:14.5px;line-height:1.55}
+.col li:last-child{margin-bottom:0}
+</style>
+
+<div class="wrap">
 <section>
 <div class="shead">In practice</div>
 <h2>What customers actually say</h2>
 <p class="intro">Three complaints cover nearly all of it.</p>
-
 <div class="cases">
 
 <details class="case" open>
 <summary>The months are printed on the backs — I want white backs</summary>
-<div class="body">
-<span class="verdict-line vl-no">No fix outside US &amp; Canada</span>
+<div class="cbody">
+<span class="tagline">No fix outside US &amp; Canada</span>
 <p>Every wall calendar in the EU and Rest of World catalogue is <code>cl_4-4</code>. There is no single-sided variant in any size or orientation there.</p>
-<p>Inserting blank pages to build a 26- or 28-page file does not work either — the page count must match the product exactly, or the upload is rejected. There is no setting and no workaround.</p>
-<p><strong>Do not offer Wire-O as the fix here.</strong> It is <code>cl_4-4</code> as well — a photo on one side of each sheet and a grid on the other. It gives more sheets, not blank backs, so it answers a different complaint entirely.</p>
-<p>A true single-sided calendar does exist, but it is a <strong>separate product in Letter size for US and Canada only</strong> (<code>cl_4-0</code>). Say that plainly, and log the request for a wider rollout as product feedback.</p>
+<p>Adding blank pages to make a 26- or 28-page file does not work either. The page count must match the product exactly or the upload is rejected.</p>
+<p><strong>Do not offer Wire-O as the fix here.</strong> It is <code>cl_4-4</code> as well, a photo on one side of each sheet and a grid on the other. It gives more sheets, not blank backs, and answers a different complaint.</p>
+<p>A true single-sided calendar does exist as a <strong>separate product in Letter size for US and Canada only</strong> (<code>cl_4-0</code>). Say so plainly, and log the request for a wider rollout as product feedback.</p>
 </div>
 </details>
 
 <details class="case">
-<summary>The calendar is too thin — my 26-page PDF keeps getting rejected</summary>
-<div class="body">
-<span class="verdict-line vl-yes">Usually fixable</span>
-<p>This is the wrong-variant case, and it is good news for the customer. They want a sheet per month and bought the wire hanger version, so their file is being pointed at the 14-page product.</p>
-<p>Direct them to <strong>Wire-O binding</strong> in the editor, available on horizontal and square formats. Their artwork usually survives — they designed for 13 sheets already.</p>
-<p>Two things to mention: it is a separate product so the price differs, and the bleed is not identical between variants, so they should re-export on the Wire-O template rather than reusing the old file.</p>
+<summary>The calendar is too thin — my 26-page PDF keeps being rejected</summary>
+<div class="cbody">
+<span class="tagline">Usually fixable</span>
+<p>This is the wrong-variant case, and it is good news for the customer. They want a sheet per month and bought the wire hanger version, so their file is pointed at the 14-page product.</p>
+<p>Send them to <strong>Wire-O binding</strong>, available on horizontal and square formats and on A4 landscape. Their artwork usually survives, since they designed for 13 sheets already.</p>
+<p>Two things to mention: it is a separate product, so the price differs; and bleed is not identical between variants. Measured from the templates, wire hanger products carry 4 mm of bleed a side while Wire-O products carry 1.5 mm, so a file built for one is the wrong size for the other. Have them re-export on the correct template.</p>
 </div>
 </details>
 
 <details class="case">
 <summary>I only get 12 design slots in the editor — how do I design the backs?</summary>
-<div class="body">
-<span class="verdict-line vl-yes">Working as intended</span>
-<p>The editor shows cover, twelve months and a back page for both variants, because the customer only ever supplies the photos. The month grids are generated separately — built per format, locale and start month, then placed as the page background — so on the Wire-O product each month slot ends up as two printed sides, a photo and a grid.</p>
+<div class="cbody">
+<span class="tagline">Working as intended</span>
+<p>The editor shows cover, twelve months and a back page for both variants, because the customer only ever supplies the photos. Month grids are generated separately — built per format, locale and start month, then placed as the page background — so on the Wire-O product each month slot becomes two printed sides.</p>
 <p>Customers uploading print-ready files are the ones who need the full page count. Point them at the template for their exact UID rather than explaining the arithmetic.</p>
+</div>
+</details>
+
+<details class="case">
+<summary>I designed at A4 for the worldwide calendar and it was rejected</summary>
+<div class="cbody">
+<span class="tagline">Design canvas is not the finished size</span>
+<p>The unified Wall Calendar adapts to the regional size on delivery, so its template is a shared canvas rather than the size on the product page. Measured from the templates: the Letter/A4 product is designed on an <strong>8 × 12 in</strong> canvas (211.2 × 312.8 mm with bleed), and the A5 product on a <strong>5.5 × 8.5 in</strong> canvas (147.7 × 223.9 mm with bleed).</p>
+<p>Both canvases are narrower and taller than either regional size they serve, so artwork fits the width and is trimmed on the height. A customer who builds at true A4 will be the wrong width. Send them the template for the exact UID rather than quoting the size shown on the product page.</p>
 </div>
 </details>
 
 </div>
 </section>
-</div>
 
-<style>
-.dos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
-@media(max-width:640px){.dos{grid-template-columns:1fr}}
-.do,.dont{border-radius:14px;padding:20px 22px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
-.do h3,.dont h3{font-size:14px;margin-bottom:14px;display:flex;align-items:center;gap:9px}
-.mark{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;flex:0 0 auto;color:#fff}
-.do .mark{background:#4f7a4f}.dont .mark{background:var(--accent)}
-.do li,.dont li{margin-bottom:11px;font-size:14.5px;line-height:1.55}
-.do ul,.dont ul{margin:0;padding-left:18px}
-.do li:last-child,.dont li:last-child{margin-bottom:0}
-</style>
-
-<div class="wrap">
 <section>
-<div class="shead">Guardrails</div>
-<h2>Getting the wording right</h2>
+<div class="shead">Wording</div>
+<h2>Getting it right out loud</h2>
 <p class="intro">Two phrases turn a five-minute answer into a long investigation. Both have happened.</p>
-<div class="dos">
-<div class="do">
-<h3><span class="mark">✓</span>Say</h3>
+<div class="split">
+<div class="col y">
+<h3>Say</h3>
 <ul>
 <li>"I checked your order and it was produced correctly to the product specification."</li>
 <li>"In our specification, a page means one side of a sheet."</li>
@@ -654,11 +723,11 @@ function analyse(doc){
 <li>Confirm early that nothing is defective, then explain the variant.</li>
 </ul>
 </div>
-<div class="dont">
-<h3><span class="mark">✕</span>Avoid</h3>
+<div class="col n">
+<h3>Avoid</h3>
 <ul>
-<li>"A page is not printed on both sides." It is, and the customer will go looking for a production error that does not exist.</li>
-<li>Agreeing that the inner pages have blank backs. Customers infer this from the spec on their own — correct it before they rebuild artwork on it.</li>
+<li>"A page is not printed on both sides." It is, and the customer will go hunting for a production error that does not exist.</li>
+<li>Agreeing that the inner pages have blank backs. Customers infer this from the specification themselves — correct it before they rebuild artwork on it.</li>
 <li>Quoting page counts or bleed from memory for a size you have not checked.</li>
 <li>"You'll need to redo everything," when usually only the export needs redoing.</li>
 </ul>
@@ -668,26 +737,26 @@ function analyse(doc){
 </div>
 
 <style>
-.snips{display:grid;gap:12px;margin-top:24px}
-.snip{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow);
-display:flex;gap:16px;align-items:flex-start}
-.snip p{margin:0;font-size:14.5px;line-height:1.6;flex:1}
-.cp{flex:0 0 auto;font:11px/1 ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;
-padding:8px 12px;border-radius:7px;border:1px solid var(--line);background:none;color:var(--ink2);cursor:pointer;transition:.15s}
-.cp:hover{border-color:var(--accent);color:var(--accent)}
-.cp.ok{border-color:var(--accent);color:var(--accent)}
-.checklist{counter-reset:c;list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px}
-.checklist li{counter-increment:c;padding-left:46px;position:relative;font-size:15.5px;line-height:1.6;color:var(--ink2)}
-.checklist li strong{color:var(--ink)}
-.checklist li::before{content:counter(c);position:absolute;left:0;top:-1px;width:30px;height:30px;border-radius:50%;
-background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font:13px/1 ui-monospace,monospace;font-weight:700}
-footer{padding:44px 0 70px;color:var(--ink2);font-size:13.5px}
+.snips{display:grid;gap:11px;margin-top:22px}
+.snip{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:16px 18px;
+box-shadow:var(--shadow);display:flex;gap:16px;align-items:flex-start}
+.snip p{margin:0;font-size:14.5px;line-height:1.6;flex:1;max-width:none}
+.cp{flex:0 0 auto;font:500 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;
+padding:9px 12px;border-radius:3px;border:1px solid var(--line);background:none;color:var(--ink2);cursor:pointer;transition:.15s}
+.cp:hover,.cp.ok{border-color:var(--accent);color:var(--accent)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
+.steps li{counter-increment:s;padding-left:48px;position:relative;font-size:15.5px;line-height:1.6;color:var(--ink2);max-width:70ch}
+.steps li strong{color:var(--ink)}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:2px;
+font:500 11px/1 var(--mono);color:var(--accent);border:1px solid var(--accent);padding:5px 7px;border-radius:3px}
+footer{padding:40px 0 70px;color:var(--ink2);font-size:13.5px;border-top:1px solid var(--line);margin-top:52px}
+footer p{max-width:72ch}
 </style>
 
 <div class="wrap">
 <section>
-<div class="shead">Copy &amp; send</div>
-<h2>Snippets</h2>
+<div class="shead">Copy and send</div>
+<h2>Wording you can reuse</h2>
 <div class="snips">
 <div class="snip"><p>I've checked your order and it was produced correctly to the product specification. The double-sided printing isn't an error — it's how all our wall calendars are made (that's the 4-4 in the product UID). Your 14 PDF pages are printed onto 7 sheets, with each month on the back of the previous one.</p><button class="cp">Copy</button></div>
 <div class="snip"><p>In our specification, a "page" means one side of a sheet. So "1 cover + 12 inner + 1 blank" is 14 sides, which is 7 sheets — and "1 cover + 24 inner + 1 blank" is 26 sides, which is 13 sheets.</p><button class="cp">Copy</button></div>
@@ -696,22 +765,23 @@ footer{padding:44px 0 70px;color:var(--ink2);font-size:13.5px}
 </div>
 </section>
 
-<section style="border-bottom:none">
-<div class="shead">Before you reply</div>
-<h2>Four steps</h2>
-<ol class="checklist">
+<section>
+<div class="shead">Method</div>
+<h2>Before you reply</h2>
+<ol class="steps">
 <li><strong>Get the product UID</strong> from the order page.</li>
-<li><strong>Read <code>cl_</code> and <code>bt_</code></strong> — that gives you double-sided yes/no and the expected page count.</li>
-<li><strong>Download the template PDF</strong> for that exact UID. Its page count and dimensions outrank any article, table, or this page.</li>
-<li><strong>Compare</strong> with what the customer received or uploaded. The gap is nearly always the wrong variant, not wrong production.</li>
+<li><strong>Read <code>cl_</code> and <code>bt_</code></strong> — that gives you double-sided yes or no, and the page count the file must have.</li>
+<li><strong>Download the template PDF</strong> for that exact UID. Its page count and dimensions outrank any article, any table, and this page.</li>
+<li><strong>Compare</strong> against what the customer received or uploaded. The gap is nearly always the wrong variant, not wrong production.</li>
 </ol>
-
 <div class="note" style="margin-top:26px">
-<strong>Nearly always is not always.</strong> Genuine calendar faults do happen — a batch printed with the inner photos upside down made it through in late 2026, tied to one production partner. If what the customer shows you does not match the structure above (rather than merely disappointing them), check for an open production issue before telling them it is correct. The spec explains the thin stack and the printed backs; it does not explain everything.
+<strong>Nearly always is not always.</strong> Real calendar faults do happen — a batch printed with the inner photos upside down went out in late 2026, traced to one production partner. If what the customer shows you does not match the structure above, rather than merely disappointing them, check for an open production issue before telling them it is correct.
 </div>
 </section>
 
-<footer>Page counts and bleed verified against catalogue template PDFs for the 21 × 21 formats. Other sizes follow the same rule — confirm the template before quoting figures.</footer>
+<footer>
+<p>Page counts, trim sizes and bleed measured from catalogue template PDFs for the 21 × 21, A4, A3 and unified 8 × 12 in products. Other sizes follow the same page-count rule; confirm the template before quoting dimensions.</p>
+</footer>
 </div>
 
 <script>
