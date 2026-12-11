@@ -84,6 +84,18 @@ position:relative;box-shadow:var(--shadow);display:grid;place-items:center;font:
 .fold-stack div:nth-child(3){transform:translate(3px,3px);display:grid;place-items:center;font:11px/1 ui-monospace,monospace;color:var(--ink2)}
 @keyframes breathe{0%,100%{transform:translate(3px,3px) rotate(0)}50%{transform:translate(4px,4px) rotate(1.2deg)}}
 .fold-stack div:nth-child(3){animation:breathe 4s ease-in-out infinite}
+.quick{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;box-shadow:var(--shadow)}
+.qh{font-size:15px;font-weight:650;margin-bottom:12px}
+.qsteps{counter-reset:q;list-style:none;margin:0 0 16px;padding:0;display:grid;gap:10px}
+.qsteps li{counter-increment:q;position:relative;padding-left:34px;font-size:14.5px;line-height:1.55;color:var(--ink2)}
+.qsteps li b{color:var(--ink);font-weight:600}
+.qsteps li::before{content:counter(q);position:absolute;left:0;top:0;width:23px;height:23px;border-radius:50%;
+background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font:12px/1 ui-monospace,monospace;font-weight:700}
+.qbtns{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:12px}
+.qb{font:inherit;font-size:13.5px;font-weight:550;padding:10px 15px;border-radius:9px;cursor:pointer;
+border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);transition:.15s}
+.qb:hover{background:var(--accent);color:var(--paper)}
+.qf{font-size:13px;color:var(--ink2)}
 </style>
 
 <div class="wrap">
@@ -104,8 +116,30 @@ position:relative;box-shadow:var(--shadow);display:grid;place-items:center;font:
 <div class="fold-stack"><div></div><div></div><div>1</div></div>
 </div>
 </div>
+
+<div class="quick">
+<div class="qh">In a hurry? Two tools answer most tickets.</div>
+<ol class="qsteps">
+<li><b>Paste the product UID</b> from the order into the decoder. It tells you the binding, how many pages the file must have, how many sheets the customer ends up with, and what to say.</li>
+<li><b>Drop their PDF</b> into the file checker. It reads the page count and trim size and tells you whether they match the product — and flags the mismatch that causes rejected uploads.</li>
+</ol>
+<div class="qbtns">
+<button class="qb" data-to="decoder">Open the UID decoder →</button>
+<button class="qb" data-to="filecheck">Open the file checker →</button>
+</div>
+<div class="qf">The rest of the page explains why, and has wording you can copy.</div>
+</div>
 </header>
 </div>
+
+<script>
+document.querySelectorAll(".qb").forEach(function(b){
+  b.addEventListener("click",function(){
+    var t=document.getElementById(b.dataset.to);
+    if(t)t.scrollIntoView({behavior:"smooth",block:"start"});
+  });
+});
+</script>
 
 <style>
 section{padding:56px 0;border-bottom:1px solid var(--line)}
@@ -261,7 +295,7 @@ background:none;color:var(--ink2);cursor:pointer}
 </style>
 
 <div class="wrap">
-<section>
+<section id="decoder">
 <div class="shead">The tool</div>
 <h2>Decode a product UID</h2>
 <p class="intro">The UID on the order answers most questions before you open anything else. Paste one in.</p>
@@ -369,7 +403,7 @@ padding:6px 10px;border-radius:999px;margin-bottom:12px}
 </style>
 
 <div class="wrap">
-<section>
+<section id="filecheck">
 <div class="shead">The other tool</div>
 <h2>Check the customer's file</h2>
 <p class="intro">Drop in the PDF they uploaded, or the template they built on. It reads the page count and trim size and tells you whether they match. If you filled in a UID above, it cross-checks against that too.</p>
@@ -385,7 +419,8 @@ padding:6px 10px;border-radius:999px;margin-bottom:12px}
 <div class="resgrid">
 <div class="cell"><div class="k">Pages</div><div class="v" id="r-pages">—</div></div>
 <div class="cell"><div class="k">Sheets</div><div class="v" id="r-sheets">—</div></div>
-<div class="cell"><div class="k">Trim size</div><div class="v" id="r-size">—</div></div>
+<div class="cell"><div class="k">Page size</div><div class="v" id="r-size">—</div></div>
+<div class="cell"><div class="k">Lowest image DPI</div><div class="v" id="r-dpi">—</div></div>
 </div>
 <div id="r-flags"></div>
 </div>
@@ -411,15 +446,49 @@ drop.addEventListener("drop",function(ev){
   var f=ev.dataTransfer&&ev.dataTransfer.files&&ev.dataTransfer.files[0];if(f)go(f)});
 inp.addEventListener("change",function(){if(inp.files[0])go(inp.files[0])});
 
-function paint(pages,sheets,size,flags){
+function paint(pages,sheets,size,flags,dpi){
   document.getElementById("r-pages").textContent=pages;
   document.getElementById("r-sheets").textContent=sheets;
+  document.getElementById("r-dpi").innerHTML=dpi||"—";
   document.getElementById("r-size").innerHTML=size;
   document.getElementById("r-flags").innerHTML=flags.map(function(f){
     return '<div class="flag '+f.t+'"><b>'+f.h+'</b>'+f.b+'</div>'}).join("");
   res.classList.add("on");
 }
-function fail(msg){paint("—","—","—",[{t:"warn",h:"Couldn't read that file",b:msg}])}
+function fail(msg){paint("—","—","—",[{t:"warn",h:"Couldn't read that file",b:msg}],"—")}
+
+// smallest effective DPI of placed images, by tracking the transform matrix
+function mul(m,c){return[
+ m[0]*c[0]+m[1]*c[2], m[0]*c[1]+m[1]*c[3],
+ m[2]*c[0]+m[3]*c[2], m[2]*c[1]+m[3]*c[3],
+ m[4]*c[0]+m[5]*c[2]+c[4], m[4]*c[1]+m[5]*c[3]+c[5]]}
+function pageDpi(page){
+  return page.getOperatorList().then(function(ol){
+    var O=pdfjsLib.OPS,ctm=[1,0,0,1,0,0],st=[],lo=null;
+    for(var i=0;i<ol.fnArray.length;i++){
+      var fn=ol.fnArray[i],a=ol.argsArray[i];
+      if(fn===O.save||fn===O.beginGroup){st.push(ctm.slice())}
+      else if(fn===O.restore||fn===O.endGroup){ctm=st.pop()||[1,0,0,1,0,0]}
+      else if(fn===O.transform){ctm=mul(a,ctm)}
+      // form XObjects carry their own matrix; images often sit inside them
+      else if(fn===O.paintFormXObjectBegin){st.push(ctm.slice());if(a&&a[0])ctm=mul(a[0],ctm)}
+      else if(fn===O.paintFormXObjectEnd){ctm=st.pop()||[1,0,0,1,0,0]}
+      else if(fn===O.paintImageXObject||fn===O.paintInlineImageXObject){
+        var pw=0,ph=0;
+        if(fn===O.paintInlineImageXObject&&a[0]){pw=a[0].width;ph=a[0].height}
+        else if(a.length>=3&&typeof a[1]==="number"){pw=a[1];ph=a[2]}
+        if(!pw||!ph)continue;
+        var w=Math.sqrt(ctm[0]*ctm[0]+ctm[1]*ctm[1]),
+            h=Math.sqrt(ctm[2]*ctm[2]+ctm[3]*ctm[3]);
+        if(w<9||h<9)continue;              // ignore tiny decorations
+        if(pw<60&&ph<60)continue;           // ignore masks and swatches
+        var d=Math.min(pw*72/w,ph*72/h);
+        if(d>1&&(lo===null||d<lo))lo=d;
+      }
+    }
+    return lo;
+  }).catch(function(){return null});
+}
 
 function go(file){
   if(!window.pdfjsLib){fail("The PDF reader didn't load — check the connection and reload.");return}
@@ -429,7 +498,9 @@ function go(file){
     try{
       pdfjsLib.getDocument({data:new Uint8Array(fr.result)}).promise
         .then(analyse)
-        .catch(function(e){fail((e&&e.message)||"It may be encrypted, or not a PDF.")});
+        .catch(function(e){fail(e&&e.name==="PasswordException"
+          ?"This PDF is password-protected. Print-ready files must not carry password protection — ask the customer to export it again without."
+          :((e&&e.message)||"It may not be a PDF."))});
     }catch(e){fail("The PDF reader could not start.")}
   };
   fr.readAsArrayBuffer(file);
@@ -467,19 +538,49 @@ function analyse(doc){
       else flags.push({t:"warn",h:"Built on "+hit.label+", but the page count disagrees",
         b:"That template is "+hit.pages+" pages and this file is "+n+". The artwork is probably aimed at the wrong variant — have them rebuild on the template for the product they are ordering."});
     } else {
-      flags.push({t:"",h:"No stored reference for this trim size",
-        b:"Page counts above hold for every size, but bleed differs between products. Download the template for the exact UID and compare."});
+      flags.push({t:"",h:"No stored reference for this page size",
+        b:"Only the 21 × 21 templates and A4 portrait are stored here. Page counts hold for every size, but bleed differs between products — download the template for the exact UID and compare. This tool checks page count and size only, never artwork, bleed coverage, resolution or page order."});
     }
 
     // UID cross-check
     var u=(document.getElementById("uid").value||"").toLowerCase(), exp=0;
+    var single=/_cl_4-0_/.test(u);
+    if(single) flags.push({t:"",h:"Single-sided product",
+      b:"The UID says 4-0, so every page is its own sheet — the usual halving does not apply here."});
     if(/_bt_wire-o-top/.test(u))exp=26; else if(/_bt_wire-with-hook-top/.test(u))exp=14;
     if(exp&&exp===n) flags.push({t:"ok",h:"Matches the UID above",
       b:"The product expects "+exp+" pages and the file has "+n+"."});
     else if(exp) flags.push({t:"warn",h:"Does not match the UID above",
       b:"That product expects exactly "+exp+" pages; this file has "+n+". This is why the upload is being rejected — the customer needs the other binding variant, or a file rebuilt for the one they ordered."});
 
-    paint(n,(n%2===0?n/2:"—"),sizeTxt,flags);
+    var sheets=single?n:(n%2===0?n/2:"—");
+    paint(n,sheets,sizeTxt,flags,"reading…");
+
+    Promise.all([doc.getMetadata().catch(function(){return null}),
+                 Promise.all(pp.map(pageDpi))]).then(function(r){
+      var md=r[0],dpis=r[1].filter(function(x){return x});
+      var raw="";
+      try{raw=(md&&md.metadata&&md.metadata.getRaw&&md.metadata.getRaw())||""}catch(e){}
+      var xm=/GTS_PDFXVersion[^A-Za-z0-9]*[>="']\s*([^<"']+)/.exec(raw),xv=xm?xm[1].trim():"";
+      if(/PDF\/X-4/i.test(xv)) flags.push({t:"ok",h:"Exported as PDF/X-4",
+        b:"Matches the required export format."});
+      else if(xv) flags.push({t:"warn",h:"Exported as "+xv+", not PDF/X-4",
+        b:"Print-ready files should be PDF/X-4 with a GRACoL 2006 output intent."});
+      else flags.push({t:"",h:"No PDF/X marker in the metadata",
+        b:"Print-ready files should be exported as PDF/X-4. Some tools leave the marker out, so this on its own does not prove the file is wrong."});
+
+      var lo=dpis.length?Math.min.apply(null,dpis):null,dtxt="—";
+      if(lo){
+        dtxt=Math.round(lo)+"<small>dpi, lowest placed image</small>";
+        if(lo<150) flags.push({t:"warn",h:"Images below the 150 dpi guideline",
+          b:"The lowest placed image works out at roughly "+Math.round(lo)+" dpi at printed size, against a 150–300 dpi guideline. It may print soft. This is estimated from the page contents — treat it as a reason to look, not a verdict."});
+        else if(lo>320) flags.push({t:"",h:"Images above 300 dpi",
+          b:"Resolution beyond 300 dpi adds nothing to the print and can slow processing."});
+        else flags.push({t:"ok",h:"Image resolution is within guideline",
+          b:"The lowest placed image is roughly "+Math.round(lo)+" dpi, inside the 150–300 dpi range."});
+      }
+      paint(n,sheets,sizeTxt,flags,dtxt);
+    }).catch(function(){paint(n,sheets,sizeTxt,flags,"—")});
   }).catch(function(){fail("The pages could not be measured.")});
 }
 })();
