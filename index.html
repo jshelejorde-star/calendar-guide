@@ -324,7 +324,36 @@ document.querySelectorAll(".samples button").forEach(function(b){
 });
 </script>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+(function(){
+  if(window.pdfjsLib){
+    try{pdfjsLib.GlobalWorkerOptions.workerSrc=
+      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"}catch(e){}
+  }
+})();
+</script>
+
 <style>
+.drop{margin-top:24px;background:var(--card);border:2px dashed var(--line);border-radius:16px;
+padding:38px 24px;text-align:center;transition:.18s;cursor:pointer;display:block}
+.drop:hover,.drop.over{border-color:var(--accent);background:var(--accent-soft)}
+.drop input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.drop .big2{font-size:17px;font-weight:600;margin-bottom:6px}
+.drop .sm{color:var(--ink2);font-size:14px}
+.priv{margin-top:10px;font:11.5px/1.5 ui-monospace,monospace;color:var(--ink2);text-align:center}
+.res{margin-top:18px;display:none}
+.res.on{display:block}
+.resgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);
+border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:16px}
+.cell{background:var(--card);padding:15px 17px}
+.cell .k{font:10.5px/1 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);margin-bottom:7px}
+.cell .v{font-size:19px;font-weight:650;letter-spacing:-.02em}
+.cell .v small{font-size:12.5px;font-weight:400;color:var(--ink2);display:block;margin-top:3px;letter-spacing:0}
+.flag{border-radius:12px;padding:16px 19px;margin-bottom:10px;font-size:15px;line-height:1.6;border:1px solid var(--line);background:var(--card)}
+.flag.ok{border-left:4px solid #4f7a4f}
+.flag.warn{border-left:4px solid var(--accent);background:var(--accent-soft)}
+.flag b{display:block;margin-bottom:3px}
 .cases{display:grid;gap:16px;margin-top:24px}
 .case{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
 .case summary{cursor:pointer;padding:18px 22px;font-size:16.5px;font-weight:600;list-style:none;display:flex;gap:14px;align-items:flex-start}
@@ -340,6 +369,122 @@ padding:6px 10px;border-radius:999px;margin-bottom:12px}
 </style>
 
 <div class="wrap">
+<section>
+<div class="shead">The other tool</div>
+<h2>Check the customer's file</h2>
+<p class="intro">Drop in the PDF they uploaded, or the template they built on. It reads the page count and trim size and tells you whether they match. If you filled in a UID above, it cross-checks against that too.</p>
+
+<label class="drop" id="drop">
+<input type="file" id="pdf" accept="application/pdf,.pdf">
+<div class="big2">Drop a PDF here, or click to choose</div>
+<div class="sm">Page count, page size, and what they add up to</div>
+</label>
+<div class="priv">Read in your browser. Nothing is uploaded anywhere.</div>
+
+<div class="res" id="res">
+<div class="resgrid">
+<div class="cell"><div class="k">Pages</div><div class="v" id="r-pages">—</div></div>
+<div class="cell"><div class="k">Sheets</div><div class="v" id="r-sheets">—</div></div>
+<div class="cell"><div class="k">Trim size</div><div class="v" id="r-size">—</div></div>
+</div>
+<div id="r-flags"></div>
+</div>
+</section>
+
+<script>
+(function(){
+var REF=[
+ {w:213,h:213,label:"the 21 × 21 cm Wire-O template",pages:26},
+ {w:218,h:218,label:"the 21 × 21 cm wire hanger template",pages:14},
+ {w:218,h:305,label:"an A4 portrait wire hanger file",pages:14}
+];
+var MM=25.4/72;
+function mm(pt){return Math.round(pt*MM*10)/10}
+function near(a,b){return Math.abs(a-b)<=1.2}
+var drop=document.getElementById("drop"),inp=document.getElementById("pdf"),res=document.getElementById("res");
+
+["dragenter","dragover"].forEach(function(e){drop.addEventListener(e,function(ev){
+  ev.preventDefault();drop.classList.add("over")})});
+["dragleave","drop"].forEach(function(e){drop.addEventListener(e,function(ev){
+  ev.preventDefault();drop.classList.remove("over")})});
+drop.addEventListener("drop",function(ev){
+  var f=ev.dataTransfer&&ev.dataTransfer.files&&ev.dataTransfer.files[0];if(f)go(f)});
+inp.addEventListener("change",function(){if(inp.files[0])go(inp.files[0])});
+
+function paint(pages,sheets,size,flags){
+  document.getElementById("r-pages").textContent=pages;
+  document.getElementById("r-sheets").textContent=sheets;
+  document.getElementById("r-size").innerHTML=size;
+  document.getElementById("r-flags").innerHTML=flags.map(function(f){
+    return '<div class="flag '+f.t+'"><b>'+f.h+'</b>'+f.b+'</div>'}).join("");
+  res.classList.add("on");
+}
+function fail(msg){paint("—","—","—",[{t:"warn",h:"Couldn't read that file",b:msg}])}
+
+function go(file){
+  if(!window.pdfjsLib){fail("The PDF reader didn't load — check the connection and reload.");return}
+  var fr=new FileReader();
+  fr.onerror=function(){fail("The file couldn't be opened.")};
+  fr.onload=function(){
+    try{
+      pdfjsLib.getDocument({data:new Uint8Array(fr.result)}).promise
+        .then(analyse)
+        .catch(function(e){fail((e&&e.message)||"It may be encrypted, or not a PDF.")});
+    }catch(e){fail("The PDF reader could not start.")}
+  };
+  fr.readAsArrayBuffer(file);
+}
+
+function analyse(doc){
+  var n=doc.numPages,jobs=[];
+  for(var i=1;i<=n;i++)jobs.push(doc.getPage(i));
+  Promise.all(jobs).then(function(pp){
+    var dims=pp.map(function(p){var v=p.getViewport({scale:1});
+      return {w:mm(v.width),h:mm(v.height)}});
+    var keys=[],uniq=[];
+    dims.forEach(function(d){var k=d.w+"x"+d.h;if(keys.indexOf(k)<0){keys.push(k);uniq.push(d)}});
+    var first=dims[0], flags=[];
+    var sizeTxt=first.w+" × "+first.h+" mm"+(uniq.length>1?
+      '<small>'+uniq.length+' different sizes in this file</small>':'');
+
+    // page count
+    if(n===14) flags.push({t:"ok",h:"14 pages — the wire hanger structure",
+      b:"Cover, twelve months, one blank side, printed on 7 sheets."});
+    else if(n===26) flags.push({t:"ok",h:"26 pages — the Wire-O structure",
+      b:"Cover, then a photo and a grid side per month, one blank, printed on 13 sheets."});
+    else flags.push({t:"warn",h:n+" pages — not a calendar page count",
+      b:"Wall calendars take exactly 14 or 26 pages. A file with any other count is rejected on upload."});
+
+    if(uniq.length>1) flags.push({t:"warn",h:"Pages are not all the same size",
+      b:"Every page must share one trim size. Mixed sizes are a common cause of rejection."});
+
+    // known template match
+    var hit=null;
+    REF.forEach(function(r){if(!hit&&near(r.w,first.w)&&near(r.h,first.h))hit=r});
+    if(hit){
+      if(hit.pages===n) flags.push({t:"ok",h:"Trim size matches "+hit.label,
+        b:"Page count and dimensions agree."});
+      else flags.push({t:"warn",h:"Built on "+hit.label+", but the page count disagrees",
+        b:"That template is "+hit.pages+" pages and this file is "+n+". The artwork is probably aimed at the wrong variant — have them rebuild on the template for the product they are ordering."});
+    } else {
+      flags.push({t:"",h:"No stored reference for this trim size",
+        b:"Page counts above hold for every size, but bleed differs between products. Download the template for the exact UID and compare."});
+    }
+
+    // UID cross-check
+    var u=(document.getElementById("uid").value||"").toLowerCase(), exp=0;
+    if(/_bt_wire-o-top/.test(u))exp=26; else if(/_bt_wire-with-hook-top/.test(u))exp=14;
+    if(exp&&exp===n) flags.push({t:"ok",h:"Matches the UID above",
+      b:"The product expects "+exp+" pages and the file has "+n+"."});
+    else if(exp) flags.push({t:"warn",h:"Does not match the UID above",
+      b:"That product expects exactly "+exp+" pages; this file has "+n+". This is why the upload is being rejected — the customer needs the other binding variant, or a file rebuilt for the one they ordered."});
+
+    paint(n,(n%2===0?n/2:"—"),sizeTxt,flags);
+  }).catch(function(){fail("The pages could not be measured.")});
+}
+})();
+</script>
+
 <section>
 <div class="shead">In practice</div>
 <h2>What customers actually say</h2>
