@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wall Calendars: Pages vs Sheets</title>
+<meta name="claude:search" content="An interactive reference explaining how wall calendar PDF pages map onto physical sheets, why calendars print double-sided, and how the wire hanger and Wire-O binding variants differ. Includes an animated imposition visualiser with flippable sheets, a product UID decoder, and copyable reply snippets. Looks like a modern illustrated explainer or internal training page.">
+<style>
+:root{
+--paper:#fbf9f5;--ink:#191714;--ink2:#6a6259;--line:#e5ded2;--card:#fff;
+--accent:#b4541f;--accent-soft:#fbeee6;--gold:#c9961f;
+--front:#fdfcfa;--back:#efe9df;--blank:#f6f4f0;
+--shadow:0 1px 2px rgba(60,45,30,.06),0 8px 24px -12px rgba(60,45,30,.18);
+}
+@media (prefers-color-scheme:dark){:root{
+--paper:#141311;--ink:#efece6;--ink2:#9c948a;--line:#2e2b26;--card:#1d1b19;
+--accent:#e08b53;--accent-soft:#2a1d14;--gold:#d9ab45;
+--front:#262320;--back:#1a1816;--blank:#201e1b;
+--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px -12px rgba(0,0,0,.6);
+}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);
+font:16px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+-webkit-font-smoothing:antialiased}
+.wrap{max-width:900px;margin:0 auto;padding:0 22px}
+h1,h2,h3{letter-spacing:-.02em;margin:0}
+p{margin:0 0 14px}
+code{font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--accent-soft);color:var(--accent);padding:2px 6px;border-radius:5px;word-break:break-word}
+a{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}
+.pg{opacity:1!important;transform:none!important}.sheet-inner{opacity:1!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{padding:72px 0 44px;border-bottom:1px solid var(--line)}
+.eyebrow{font:12px/1 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
+.hero h1{font-size:clamp(32px,6vw,52px);line-height:1.05;margin-bottom:18px}
+.hero .lede{font-size:clamp(17px,2.4vw,20px);color:var(--ink2);max-width:60ch;line-height:1.55}
+.rule{margin-top:36px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);
+border-radius:0 14px 14px 0;padding:22px 26px;box-shadow:var(--shadow);display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.rule-text{flex:1 1 300px;min-width:0}
+.rule-text strong{display:block;font-size:19px;margin-bottom:6px}
+.rule-text span{color:var(--ink2);font-size:15.5px}
+.fold{flex:0 0 auto;display:flex;align-items:center;gap:10px}
+.fold-sheet{width:46px;height:60px;border-radius:3px;border:1px solid var(--line);background:var(--front);
+position:relative;box-shadow:var(--shadow);display:grid;place-items:center;font:11px/1 ui-monospace,monospace;color:var(--ink2)}
+.fold-sheet.b{background:var(--back)}
+.fold-eq{color:var(--ink2);font-size:20px}
+.fold-stack{position:relative;width:46px;height:60px}
+.fold-stack div{position:absolute;inset:0;border-radius:3px;border:1px solid var(--line);background:var(--front);box-shadow:var(--shadow)}
+.fold-stack div:nth-child(1){transform:translate(-3px,-3px)}
+.fold-stack div:nth-child(2){transform:translate(0,0)}
+.fold-stack div:nth-child(3){transform:translate(3px,3px);display:grid;place-items:center;font:11px/1 ui-monospace,monospace;color:var(--ink2)}
+@keyframes breathe{0%,100%{transform:translate(3px,3px) rotate(0)}50%{transform:translate(4px,4px) rotate(1.2deg)}}
+.fold-stack div:nth-child(3){animation:breathe 4s ease-in-out infinite}
+</style>
+
+<div class="wrap">
+<header class="hero">
+<div class="eyebrow">Support reference</div>
+<h1>Wall calendars:<br>pages vs sheets</h1>
+<p class="lede">Almost every calendar complaint comes down to one misunderstanding. Here is what is actually happening inside the product, and what to tell the customer.</p>
+
+<div class="rule">
+<div class="rule-text">
+<strong>A "page" is one side of a sheet.</strong>
+<span>Calendars print double-sided, so the page count in any spec is roughly double the number of sheets the customer will hold.</span>
+</div>
+<div class="fold">
+<div class="fold-sheet">1</div>
+<div class="fold-sheet b">2</div>
+<span class="fold-eq">→</span>
+<div class="fold-stack"><div></div><div></div><div>1</div></div>
+</div>
+</div>
+</header>
+</div>
+
+<style>
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+.shead{font:12px/1 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+section h2{font-size:clamp(23px,3.4vw,30px);line-height:1.2;margin-bottom:14px}
+.intro{color:var(--ink2);max-width:66ch;font-size:16.5px}
+</style>
+
+<style>
+.vizbar{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 8px}
+.vbtn{font:inherit;font-size:14px;padding:11px 16px;border-radius:10px;border:1px solid var(--line);
+background:var(--card);color:var(--ink2);cursor:pointer;transition:all .18s;text-align:left;line-height:1.3}
+.vbtn b{display:block;color:var(--ink);font-size:14.5px}
+.vbtn small{font:11.5px/1.4 ui-monospace,monospace}
+.vbtn[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.vbtn[aria-pressed="true"] b{color:var(--accent)}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow);margin-top:14px}
+.lbl{font:11px/1 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);margin-bottom:12px}
+.pdfstrip{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:26px}
+.pg{width:30px;height:40px;border-radius:3px;border:1px solid var(--line);background:var(--blank);
+display:grid;place-items:center;font:10px/1 ui-monospace,monospace;color:var(--ink2);
+opacity:0;transform:translateY(-8px);animation:drop .32s ease forwards}
+@keyframes drop{to{opacity:1;transform:translateY(0)}}
+.pg.lit{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:700}
+.sheets{display:flex;flex-wrap:wrap;gap:14px;perspective:1100px}
+.sheet{width:84px;cursor:pointer;background:none;border:0;padding:0;font:inherit}
+.sheet-inner{position:relative;width:84px;height:104px;transform-style:preserve-3d;
+transition:transform .62s cubic-bezier(.4,.1,.2,1);opacity:0;animation:drop .4s ease forwards}
+.sheet.flip .sheet-inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--line);border-radius:5px;
+box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px;text-align:center}
+.face.f{background:var(--front)}
+.face.b{background:var(--back);transform:rotateY(180deg)}
+.face .no{font:9.5px/1 ui-monospace,monospace;color:var(--ink2)}
+.face .nm{font-size:11.5px;font-weight:600;line-height:1.2}
+.face .nm.dim{color:var(--ink2);font-weight:400;font-style:italic}
+.wire{height:7px;width:70px;margin:0 auto 2px;background:repeating-linear-gradient(90deg,var(--ink2) 0 1.5px,transparent 1.5px 5px);opacity:.45;border-radius:2px}
+.sheet-cap{font:10px/1.3 ui-monospace,monospace;color:var(--ink2);text-align:center;margin-top:7px}
+.hint{color:var(--ink2);font-size:13.5px;margin-top:20px;display:flex;align-items:center;gap:7px}
+.readout{margin-top:20px;padding-top:18px;border-top:1px dashed var(--line);display:flex;gap:28px;flex-wrap:wrap}
+.stat .k{font:10.5px/1 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);margin-bottom:5px}
+.stat .v{font-size:21px;font-weight:650;letter-spacing:-.02em}
+.note{margin-top:18px;background:var(--accent-soft);border-radius:10px;padding:14px 16px;font-size:14.5px;color:var(--ink);line-height:1.55}
+</style>
+
+<div class="wrap">
+<section>
+<div class="shead">The visual</div>
+<h2>How a PDF becomes a calendar</h2>
+<p class="intro">Pick a variant, then click any sheet to turn it over. What sits on the back of each sheet is the whole source of confusion.</p>
+
+<div class="vizbar" role="group" aria-label="Choose a variant">
+<button class="vbtn" id="v-hook" aria-pressed="true"><b>Wire hanger</b><small>14 pages</small></button>
+<button class="vbtn" id="v-wireo" aria-pressed="false"><b>Wire-O</b><small>26 pages</small></button>
+</div>
+
+<div class="stage">
+<div class="lbl">The PDF you upload</div>
+<div class="pdfstrip" id="strip"></div>
+<div class="lbl">What gets printed</div>
+<div class="sheets" id="sheets"></div>
+<div class="hint">↻ Click a sheet to flip it</div>
+<div class="readout">
+<div class="stat"><div class="k">PDF pages</div><div class="v" id="st-pages">14</div></div>
+<div class="stat"><div class="k">Physical sheets</div><div class="v" id="st-sheets">7</div></div>
+<div class="stat"><div class="k">Printing</div><div class="v" id="st-print">4-4</div></div>
+</div>
+<div class="note" id="st-note"></div>
+</div>
+</section>
+</div>
+
+<script>
+var VARIANTS={
+hook:{pages:14,print:"4-4 double-sided",
+note:"Consecutive months land on the two sides of one sheet — January on the back of the cover, March on the back of February, and so on. Only the final side is blank. A customer holding 7 sheets and expecting 12 has not received a faulty product.",
+side:function(i){
+  if(i===0)return{nm:"Cover",dim:false};
+  if(i===13)return{nm:"blank",dim:true};
+  return{nm:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][i-1],dim:false};
+}},
+wireo:{pages:26,print:"4-4 double-sided",
+note:"Each month takes two sides: a photo and a grid. The sheet folds over the top so the photo sits on the upper panel with that month's grid below it — the calendar hangs open. Thirteen sheets, one month visible at a time.",
+side:function(i){
+  var M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  if(i===0)return{nm:"Cover",dim:false};
+  if(i===25)return{nm:"blank",dim:true};
+  var m=M[Math.floor((i-1)/2)];
+  return (i%2===0)?{nm:m+" photo",dim:false}:{nm:m+" grid",dim:false};
+}}};
+
+var current="hook";
+function render(key){
+  current=key;
+  var v=VARIANTS[key],strip=document.getElementById("strip"),sheets=document.getElementById("sheets");
+  strip.innerHTML="";sheets.innerHTML="";
+  for(var i=0;i<v.pages;i++){
+    var p=document.createElement("div");
+    p.className="pg";p.textContent=i+1;
+    p.style.animationDelay=(i*16)+"ms";
+    strip.appendChild(p);
+  }
+  var n=v.pages/2;
+  for(var s=0;s<n;s++){
+    var fi=s*2, bi=s*2+1, f=v.side(fi), b=v.side(bi);
+    var btn=document.createElement("button");
+    btn.className="sheet";btn.type="button";
+    btn.setAttribute("aria-label","Sheet "+(s+1)+", front "+f.nm+", back "+b.nm);
+    btn.innerHTML='<div class="sheet-inner" style="animation-delay:'+(220+s*55)+'ms">'
+      +'<div class="face f"><div class="wire"></div><div class="no">page '+(fi+1)+'</div>'
+      +'<div class="nm'+(f.dim?" dim":"")+'">'+f.nm+'</div></div>'
+      +'<div class="face b"><div class="wire"></div><div class="no">page '+(bi+1)+'</div>'
+      +'<div class="nm'+(b.dim?" dim":"")+'">'+b.nm+'</div></div></div>'
+      +'<div class="sheet-cap">sheet '+(s+1)+'</div>';
+    (function(el,a,c){
+      el.addEventListener("click",function(){
+        el.classList.toggle("flip");
+        var lit=el.classList.contains("flip")?c:a;
+        var pgs=document.querySelectorAll("#strip .pg");
+        pgs[a].classList.remove("lit");pgs[c].classList.remove("lit");
+        if(pgs[lit])pgs[lit].classList.add("lit");
+      });
+    })(btn,fi,bi);
+    sheets.appendChild(btn);
+  }
+  document.getElementById("st-pages").textContent=v.pages;
+  document.getElementById("st-sheets").textContent=n;
+  document.getElementById("st-print").textContent="4-4";
+  document.getElementById("st-note").textContent=v.note;
+  document.getElementById("v-hook").setAttribute("aria-pressed",key==="hook");
+  document.getElementById("v-wireo").setAttribute("aria-pressed",key==="wireo");
+}
+document.getElementById("v-hook").addEventListener("click",function(){render("hook")});
+document.getElementById("v-wireo").addEventListener("click",function(){render("wireo")});
+render("hook");
+</script>
+
+<style>
+.dec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow);margin-top:22px}
+.dec input{width:100%;font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;padding:14px 15px;border-radius:10px;
+border:1px solid var(--line);background:var(--paper);color:var(--ink);margin-bottom:8px}
+.dec input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+.samples{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:18px}
+.samples button{font:11.5px/1 ui-monospace,monospace;padding:7px 11px;border-radius:999px;border:1px solid var(--line);
+background:none;color:var(--ink2);cursor:pointer}
+.samples button:hover{border-color:var(--accent);color:var(--accent)}
+.rows{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.row{display:grid;grid-template-columns:130px 1fr;gap:14px;background:var(--card);padding:12px 15px;font-size:14.5px;align-items:baseline}
+.row .k{font:11px/1.5 ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.row .v b{color:var(--accent)}
+.verdict{margin-top:16px;border-radius:10px;padding:15px 17px;font-size:15px;line-height:1.55;background:var(--accent-soft)}
+@media(max-width:560px){.row{grid-template-columns:1fr;gap:3px}}
+</style>
+
+<div class="wrap">
+<section>
+<div class="shead">The tool</div>
+<h2>Decode a product UID</h2>
+<p class="intro">The UID on the order answers most questions before you open anything else. Paste one in.</p>
+
+<div class="dec">
+<input id="uid" spellcheck="false" placeholder="wall_calendar_product_pf_sq210x210_..._cl_4-4_bt_wire-o-top_..._hor">
+<div class="samples">
+<button data-u="wall_calendar_product_pf_sq210x210_pt_250-gsm-coated-silk_cl_4-4_bt_wire-o-top_ct_none_prt_none_hor">21×21 Wire-O</button>
+<button data-u="wall_calendar_product_pf_sq210x210_pt_250-gsm-coated-silk_cl_4-4_bt_wire-with-hook-top_ct_none_prt_none_hor">21×21 hanger</button>
+<button data-u="wall-calendars_pf_a4_pt_250-gsm-coated-silk_cl_4-4_bt_wire-with-hook-top_ver">A4 portrait</button>
+<button data-u="wall_calendar_product_pf_lt_pt_100-lb-cover-coated-silk_cl_4-0_bt_wire-with-hook-top_ct_none_prt_none_ver">Letter single-sided</button>
+</div>
+<div class="rows">
+<div class="row"><div class="k">Format</div><div class="v" id="d-fmt">—</div></div>
+<div class="row"><div class="k">Orientation</div><div class="v" id="d-ori">—</div></div>
+<div class="row"><div class="k">Printing</div><div class="v" id="d-prt">—</div></div>
+<div class="row"><div class="k">Binding</div><div class="v" id="d-bnd">—</div></div>
+<div class="row"><div class="k">Expected file</div><div class="v" id="d-pgs">—</div></div>
+</div>
+<div class="verdict" id="d-say">Paste a UID above, or try one of the examples.</div>
+</div>
+</section>
+</div>
+
+<script>
+var FMT={sq210x210:"21 × 21 cm square",a4:"A4 (21 × 29.7 cm)",a3:"A3 (29.7 × 42 cm)",lt:'Letter (8.5 × 11 in)',
+"400x148":"Slim (40 × 14.8 cm)","sq8-5x8-5":"8.5 × 8.5 in square"};
+function decode(u){
+  u=(u||"").trim().toLowerCase();
+  var out={fmt:"—",ori:"—",prt:"—",bnd:"—",pgs:"—",say:"Paste a UID above, or try one of the examples."};
+  if(!u)return out;
+  var f=u.match(/_pf_([a-z0-9\-]+?)_pt_/);
+  out.fmt=f?(FMT[f[1]]||f[1]):"not found";
+  out.ori=/_ver\b|_ver$/.test(u)?"Portrait / vertical":(/_hor\b|_hor$/.test(u)?"Horizontal / landscape":"not stated");
+  var single=/_cl_4-0_/.test(u), dbl=/_cl_4-4_/.test(u);
+  out.prt=single?"<b>4-0 — single-sided</b>, blank backs":(dbl?"<b>4-4 — double-sided</b>":"not found");
+  var wireo=/_bt_wire-o-top/.test(u), hook=/_bt_wire-with-hook-top/.test(u);
+  out.bnd=wireo?"Wire-O, hangs open":(hook?"Wire hanger / hook":"not found");
+  if(wireo){out.pgs="<b>26 pages</b> → 13 sheets";
+    out.say="This is the larger variant. The file must be exactly 26 pages: cover, then a photo and a grid side for each month, ending with one blank. The customer gets 13 sheets and the calendar hangs open.";}
+  else if(hook&&single){out.pgs="<b>14 pages</b> → 14 sheets";
+    out.say="The single-sided variant — blank backs, so every page is its own sheet. This exists only in Letter size for US and Canada delivery.";}
+  else if(hook){out.pgs="<b>14 pages</b> → 7 sheets";
+    out.say="The compact variant. The file must be exactly 14 pages, printed on 7 sheets with months on both sides. If the customer wants a sheet per month, they want the Wire-O version instead.";}
+  else if(out.fmt!=="not found"){out.pgs="—";out.say="Binding not recognised. Download the template for this exact UID from the catalogue and check its page count."}
+  return out;
+}
+function run(){
+  var d=decode(document.getElementById("uid").value);
+  document.getElementById("d-fmt").textContent=d.fmt;
+  document.getElementById("d-ori").textContent=d.ori;
+  document.getElementById("d-prt").innerHTML=d.prt;
+  document.getElementById("d-bnd").textContent=d.bnd;
+  document.getElementById("d-pgs").innerHTML=d.pgs;
+  document.getElementById("d-say").textContent=d.say;
+}
+document.getElementById("uid").addEventListener("input",run);
+document.querySelectorAll(".samples button").forEach(function(b){
+  b.addEventListener("click",function(){document.getElementById("uid").value=b.dataset.u;run()});
+});
+</script>
+
+<style>
+.cases{display:grid;gap:16px;margin-top:24px}
+.case{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.case summary{cursor:pointer;padding:18px 22px;font-size:16.5px;font-weight:600;list-style:none;display:flex;gap:14px;align-items:flex-start}
+.case summary::-webkit-details-marker{display:none}
+.case summary::before{content:"“";font-size:30px;line-height:.75;color:var(--accent);flex:0 0 auto}
+.case[open] summary{border-bottom:1px solid var(--line)}
+.case .body{padding:18px 22px 20px}
+.case .body p:last-child{margin-bottom:0}
+.verdict-line{display:inline-block;font:11px/1 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;
+padding:6px 10px;border-radius:999px;margin-bottom:12px}
+.vl-no{background:var(--accent-soft);color:var(--accent)}
+.vl-yes{background:var(--accent-soft);color:var(--accent)}
+</style>
+
+<div class="wrap">
+<section>
+<div class="shead">In practice</div>
+<h2>What customers actually say</h2>
+<p class="intro">Three complaints cover nearly all of it.</p>
+
+<div class="cases">
+
+<details class="case" open>
+<summary>The months are printed on the backs — I want white backs</summary>
+<div class="body">
+<span class="verdict-line vl-no">No fix outside US &amp; Canada</span>
+<p>Every wall calendar in the EU and Rest of World catalogue is <code>cl_4-4</code>. There is no single-sided variant in any size or orientation there.</p>
+<p>Inserting blank pages to build a 26- or 28-page file does not work either — the page count must match the product exactly, or the upload is rejected. There is no setting and no workaround.</p>
+<p>A true single-sided calendar does exist, but it is a <strong>separate product in Letter size for US and Canada only</strong> (<code>cl_4-0</code>). Say that plainly, and log the request for a wider rollout as product feedback.</p>
+</div>
+</details>
+
+<details class="case">
+<summary>The calendar is too thin — my 26-page PDF keeps getting rejected</summary>
+<div class="body">
+<span class="verdict-line vl-yes">Usually fixable</span>
+<p>This is the wrong-variant case, and it is good news for the customer. They want a sheet per month and bought the wire hanger version, so their file is being pointed at the 14-page product.</p>
+<p>Direct them to <strong>Wire-O binding</strong> in the editor, available on horizontal and square formats. Their artwork usually survives — they designed for 13 sheets already.</p>
+<p>Two things to mention: it is a separate product so the price differs, and the bleed is not identical between variants, so they should re-export on the Wire-O template rather than reusing the old file.</p>
+</div>
+</details>
+
+<details class="case">
+<summary>I only get 12 design slots in the editor — how do I design the backs?</summary>
+<div class="body">
+<span class="verdict-line vl-yes">Working as intended</span>
+<p>The editor shows cover, twelve months and a back page for both variants. On the Wire-O product each month slot generates two printed sides — the photo and the grid — which is why the slot count does not change between variants.</p>
+<p>Customers uploading print-ready files are the ones who need the full page count. Point them at the template for their exact UID rather than explaining the arithmetic.</p>
+</div>
+</details>
+
+</div>
+</section>
+</div>
+
+<style>
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+@media(max-width:640px){.dos{grid-template-columns:1fr}}
+.do,.dont{border-radius:14px;padding:20px 22px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+.do h3,.dont h3{font-size:14px;margin-bottom:14px;display:flex;align-items:center;gap:9px}
+.mark{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;flex:0 0 auto;color:#fff}
+.do .mark{background:#4f7a4f}.dont .mark{background:var(--accent)}
+.do li,.dont li{margin-bottom:11px;font-size:14.5px;line-height:1.55}
+.do ul,.dont ul{margin:0;padding-left:18px}
+.do li:last-child,.dont li:last-child{margin-bottom:0}
+</style>
+
+<div class="wrap">
+<section>
+<div class="shead">Guardrails</div>
+<h2>Getting the wording right</h2>
+<p class="intro">Two phrases turn a five-minute answer into a long investigation. Both have happened.</p>
+<div class="dos">
+<div class="do">
+<h3><span class="mark">✓</span>Say</h3>
+<ul>
+<li>"I checked your order and it was produced correctly to the product specification."</li>
+<li>"In our specification, a page means one side of a sheet."</li>
+<li>"The two versions are separate products — here is the template for the one you want."</li>
+<li>Confirm early that nothing is defective, then explain the variant.</li>
+</ul>
+</div>
+<div class="dont">
+<h3><span class="mark">✕</span>Avoid</h3>
+<ul>
+<li>"A page is not printed on both sides." It is, and the customer will go looking for a production error that does not exist.</li>
+<li>Agreeing that the inner pages have blank backs. Customers infer this from the spec on their own — correct it before they rebuild artwork on it.</li>
+<li>Quoting page counts or bleed from memory for a size you have not checked.</li>
+<li>"You'll need to redo everything," when usually only the export needs redoing.</li>
+</ul>
+</div>
+</div>
+</section>
+</div>
+
+<style>
+.snips{display:grid;gap:12px;margin-top:24px}
+.snip{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow);
+display:flex;gap:16px;align-items:flex-start}
+.snip p{margin:0;font-size:14.5px;line-height:1.6;flex:1}
+.cp{flex:0 0 auto;font:11px/1 ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;
+padding:8px 12px;border-radius:7px;border:1px solid var(--line);background:none;color:var(--ink2);cursor:pointer;transition:.15s}
+.cp:hover{border-color:var(--accent);color:var(--accent)}
+.cp.ok{border-color:var(--accent);color:var(--accent)}
+.checklist{counter-reset:c;list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px}
+.checklist li{counter-increment:c;padding-left:46px;position:relative;font-size:15.5px;line-height:1.6;color:var(--ink2)}
+.checklist li strong{color:var(--ink)}
+.checklist li::before{content:counter(c);position:absolute;left:0;top:-1px;width:30px;height:30px;border-radius:50%;
+background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font:13px/1 ui-monospace,monospace;font-weight:700}
+footer{padding:44px 0 70px;color:var(--ink2);font-size:13.5px}
+</style>
+
+<div class="wrap">
+<section>
+<div class="shead">Copy &amp; send</div>
+<h2>Snippets</h2>
+<div class="snips">
+<div class="snip"><p>I've checked your order and it was produced correctly to the product specification. The double-sided printing isn't an error — it's how all our wall calendars are made (that's the 4-4 in the product UID). Your 14 PDF pages are printed onto 7 sheets, with each month on the back of the previous one.</p><button class="cp">Copy</button></div>
+<div class="snip"><p>In our specification, a "page" means one side of a sheet. So "1 cover + 12 inner + 1 blank" is 14 sides, which is 7 sheets — and "1 cover + 24 inner + 1 blank" is 26 sides, which is 13 sheets.</p><button class="cp">Copy</button></div>
+<div class="snip"><p>The calendar exists in two versions, and they're separate products. "Binding with wire hanger" is the 7-sheet version (14-page file). "Wire-O binding" is 13 sheets (26-page file) and hangs open, with the photo on the upper panel and the month's grid below. I'm attaching the Wire-O template, as the bleed differs slightly from the version you have.</p><button class="cp">Copy</button></div>
+<div class="snip"><p>There's no single-sided option for wall calendars in your region — 4-4 is the only variant, and a file with extra blank pages won't be accepted since the page count must match exactly. We do offer a single-sided wall calendar, but only in Letter size for US and Canada delivery. I'll pass your request on to our product team.</p><button class="cp">Copy</button></div>
+</div>
+</section>
+
+<section style="border-bottom:none">
+<div class="shead">Before you reply</div>
+<h2>Four steps</h2>
+<ol class="checklist">
+<li><strong>Get the product UID</strong> from the order page.</li>
+<li><strong>Read <code>cl_</code> and <code>bt_</code></strong> — that gives you double-sided yes/no and the expected page count.</li>
+<li><strong>Download the template PDF</strong> for that exact UID. Its page count and dimensions outrank any article, table, or this page.</li>
+<li><strong>Compare</strong> with what the customer received or uploaded. The gap is nearly always the wrong variant, not wrong production.</li>
+</ol>
+</section>
+
+<footer>Page counts and bleed verified against catalogue template PDFs for the 21 × 21 formats. Other sizes follow the same rule — confirm the template before quoting figures.</footer>
+</div>
+
+<script>
+document.querySelectorAll(".cp").forEach(function(b){
+  b.addEventListener("click",function(){
+    var t=b.parentNode.querySelector("p").textContent.trim();
+    try{navigator.clipboard.writeText(t).then(function(){
+      b.textContent="Copied";b.classList.add("ok");
+      setTimeout(function(){b.textContent="Copy";b.classList.remove("ok")},1500);
+    },function(){b.textContent="Select it"})}catch(e){b.textContent="Select it"}
+  });
+});
+</script>
+</body>
+</html>
