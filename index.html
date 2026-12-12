@@ -347,6 +347,18 @@ render("hook");
 </div>
 
 <style>
+.anat{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:3px;padding:20px 22px;box-shadow:var(--shadow)}
+.uidline{font:400 12.5px/1.9 var(--mono);color:var(--ink2);word-break:break-all;margin-bottom:18px}
+.uidline mark{background:none;padding:2px 3px;border-radius:2px;font-weight:500}
+.uidline mark.m1{background:var(--accent-soft);color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.uidline mark.m2{background:var(--ok-soft);color:var(--ok);box-shadow:0 0 0 1px var(--ok) inset}
+.legend{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 14px;align-items:baseline}
+.legend dt{font:500 12px/1.4 var(--mono);padding:4px 7px;border-radius:2px}
+.legend dt.m1{background:var(--accent-soft);color:var(--accent)}
+.legend dt.m2{background:var(--ok-soft);color:var(--ok)}
+.legend dd{margin:0;font-size:14.5px;line-height:1.55;color:var(--ink2);max-width:66ch}
+.legend dd b{color:var(--ink)}
+@media(max-width:560px){.legend{grid-template-columns:1fr;gap:4px 0}.legend dt{justify-self:start;margin-top:8px}}
 .dec input{width:100%;font:400 13.5px/1.5 var(--mono);padding:14px 15px;border-radius:3px;
 border:1px solid var(--line);background:var(--paper);color:var(--ink);margin-bottom:9px}
 .chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:20px}
@@ -365,7 +377,15 @@ background:none;color:var(--ink2);cursor:pointer}
 <section id="decoder">
 <div class="shead">Tool 01</div>
 <h2>Decode a product UID</h2>
-<p class="intro">The UID on the order answers most of the question before you open anything else.</p>
+<p class="intro">The UID on the order answers most of the question before you open anything else. Two segments carry it.</p>
+
+<div class="anat">
+<div class="uidline">wall_calendar_product_pf_sq210x210_pt_250-gsm-coated-silk_<mark class="m1">cl_4-4</mark>_<mark class="m2">bt_wire-o-top</mark>_ct_none_prt_none_hor</div>
+<dl class="legend">
+<dt class="m1">cl_</dt><dd><b>Colour.</b> <code>4-4</code> is four colours on the front and four on the back, so both sides print. <code>4-0</code> prints the front only and leaves the backs blank, and the sheet count stops halving.</dd>
+<dt class="m2">bt_</dt><dd><b>Binding.</b> <code>wire-with-hook-top</code> takes a 14-page file on 7 sheets. <code>wire-o-top</code> takes a 26-page file on 13 sheets.</dd>
+</dl>
+</div>
 
 <div class="panel dec marks">
 <label class="plabel" for="uid">Product UID</label>
@@ -660,7 +680,42 @@ padding:6px 10px;border-radius:3px;margin-bottom:13px;background:var(--accent-so
 .col li:last-child{margin-bottom:0}
 </style>
 
+<style>
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1px;background:var(--line);
+border:1px solid var(--line);border-radius:3px;margin-top:22px;overflow:hidden}
+.spec{background:var(--card);padding:18px 20px}
+.spec .n{font-family:var(--display);font-size:25px;font-weight:700;margin-bottom:5px}
+.spec .t{font:500 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);margin-bottom:9px}
+.spec p{font-size:14px;color:var(--ink2);margin:0}
+</style>
+
 <div class="wrap">
+<section>
+<div class="shead">Margins</div>
+<h2>Bleed, and the edge the wire eats</h2>
+<p class="intro">A second cluster of complaints is about artwork near the edges. "The images are cut off by the coil" arrives often, usually from someone who did follow the safe-area advice they were given.</p>
+
+<div class="specs">
+<div class="spec">
+<div class="t">Bleed, each side</div>
+<div class="n">4 / 1.5 mm</div>
+<p>4 mm on wire hanger templates, 1.5 mm on Wire-O templates, measured from the files. The published requirement says 4 mm everywhere, so go by the template for the exact product rather than the rule of thumb.</p>
+</div>
+<div class="spec">
+<div class="t">Safe area, normal edges</div>
+<div class="n">4 mm</div>
+<p>Keep text and anything that must survive trimming at least this far inside the trim line on the three free edges.</p>
+</div>
+<div class="spec">
+<div class="t">Safe area, binding edge</div>
+<div class="n">12 mm</div>
+<p>On Wire-O bound products the binding edge needs three times the clearance, because the wire is punched through it and the coil sits over the sheet.</p>
+</div>
+</div>
+
+<div class="note">Artwork cropped at the coil is this margin, not a production fault. The same ticket often also says the calendar is too thin, because someone who looks closely enough to measure the top margin also counts the sheets — answer both, or they will write again.</div>
+</section>
+
 <section>
 <div class="shead">In practice</div>
 <h2>What customers actually say</h2>
@@ -675,6 +730,16 @@ padding:6px 10px;border-radius:3px;margin-bottom:13px;background:var(--accent-so
 <p>Adding blank pages to make a 26- or 28-page file does not work either. The page count must match the product exactly or the upload is rejected.</p>
 <p><strong>Do not offer Wire-O as the fix here.</strong> It is <code>cl_4-4</code> as well, a photo on one side of each sheet and a grid on the other. It gives more sheets, not blank backs, and answers a different complaint.</p>
 <p>A true single-sided calendar does exist as a <strong>separate product in Letter size for US and Canada only</strong> (<code>cl_4-0</code>). Say so plainly, and log the request for a wider rollout as product feedback.</p>
+</div>
+</details>
+
+<details class="case">
+<summary>Are "Wall Calendar" and "Wall Calendar with Hanger" different products?</summary>
+<div class="cbody">
+<span class="tagline">Yes — and this is the most common way the question arrives</span>
+<p>They are separate products with separate UIDs, prices and templates. The hanger version is 14 pages on 7 sheets; the Wire-O version is 26 pages on 13 sheets. Both print double-sided.</p>
+<p>Customers often ask this while building their own product listings, and send a list: is it single or double-sided, how many physical sheets, is the binding along the top edge. Answer all of it in one reply — the page counts and sheet counts above are the whole answer, and a partial reply brings them straight back.</p>
+<p>If they ask something this page does not cover — paper options by format or country, or the displayed height of the slim 14.8 × 40 cm calendar — say you are checking rather than inferring. Those vary and are not settled here.</p>
 </div>
 </details>
 
@@ -694,6 +759,16 @@ padding:6px 10px;border-radius:3px;margin-bottom:13px;background:var(--accent-so
 <span class="tagline">Working as intended</span>
 <p>The editor shows cover, twelve months and a back page for both variants, because the customer only ever supplies the photos. Month grids are generated separately — built per format, locale and start month, then placed as the page background — so on the Wire-O product each month slot becomes two printed sides.</p>
 <p>Customers uploading print-ready files are the ones who need the full page count. Point them at the template for their exact UID rather than explaining the arithmetic.</p>
+</div>
+</details>
+
+<details class="case">
+<summary>The order failed and I can't see anything wrong with my file</summary>
+<div class="cbody">
+<span class="tagline">Check the refusal code first</span>
+<p>Not every rejection is the artwork. A refusal code of <code>capability</code> — "no production facility is set up to make it" — means no press in that customer's region produces that product, whatever the file contains. Debugging the PDF will find nothing.</p>
+<p>It happens when a size is listed on the storefront for a country the Product API does not actually support. Check <code>supportedCountries</code> for the exact UID before looking at the file, and tell the customer it is a production coverage gap rather than something they can fix by re-exporting.</p>
+<p>Page-count and trim-size problems reject at upload. A refusal after the order is placed is usually a different animal.</p>
 </div>
 </details>
 
@@ -770,7 +845,7 @@ footer p{max-width:72ch}
 <h2>Before you reply</h2>
 <ol class="steps">
 <li><strong>Get the product UID</strong> from the order page.</li>
-<li><strong>Read <code>cl_</code> and <code>bt_</code></strong> — that gives you double-sided yes or no, and the page count the file must have.</li>
+<li><strong>Read <code>cl_</code> and <code>bt_</code></strong> — colour and binding. <code>4-4</code> prints both sides and <code>4-0</code> only the front; <code>wire-with-hook-top</code> needs 14 pages and <code>wire-o-top</code> needs 26.</li>
 <li><strong>Download the template PDF</strong> for that exact UID. Its page count and dimensions outrank any article, any table, and this page.</li>
 <li><strong>Compare</strong> against what the customer received or uploaded. The gap is nearly always the wrong variant, not wrong production.</li>
 </ol>
